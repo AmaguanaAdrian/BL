@@ -1,15 +1,7 @@
-/* ==========================================================================
-   Mi negrita — Rosa Generativa Luminosa 3D + Constelación de Recuerdos
-   Motor de partículas aditivas a 60 FPS, vórtice de renacimiento, onda
-   magnética, 6 recuerdos en órbita 3D y síntesis ambiental con Reverb Real.
-   ========================================================================== */
-
+/* Mi negrita — Rosa generativa 3D y carrusel de recuerdos. */
 (() => {
   'use strict';
 
-  // --------------------------------------------------------------------------
-  // 1. Catálogo de los 6 recuerdos integrados
-  // --------------------------------------------------------------------------
   const MEMORIES = [
     {
       src: 'fotos/recuerdo-1.jpg',
@@ -49,543 +41,547 @@
     }
   ];
 
-  // --------------------------------------------------------------------------
-  // 2. Paletas luminosas estilo neón cósmico (fieles al primer proyecto)
-  // --------------------------------------------------------------------------
+
   const PALETTES = {
     neonRose: {
-      accent: '#ff2e88',
-      accentGlow: 'rgba(255, 46, 136, 0.45)',
-      accentSoft: 'rgba(255, 46, 136, 0.22)',
-      bgCenter: [34, 8, 36],
-      bgMid: [11, 5, 22],
-      bgEdge: [3, 2, 10],
-      petalStops: [
-        [130, 12, 66],
-        [224, 24, 108],
-        [255, 62, 148],
-        [255, 138, 194],
-        [255, 212, 236],
-        [255, 248, 252]
-      ],
-      stemStops: [
-        [14, 118, 86],
-        [36, 198, 138],
-        [102, 246, 184],
-        [206, 255, 232]
-      ],
-      core: [255, 222, 152],
-      firefly: [255, 184, 222]
+      accent: '#fb2c6d', nebula: '136,14,62,0.22',
+      petals: ['#54031c', '#82062d', '#b30b42', '#df1659', '#f82c74', '#ff4f93', '#ff77b1', '#ffa4cc', '#ffd1e6', '#fff2f8'],
+      stem: ['#053b2c', '#0d6e52', '#17a97e', '#6bf7cb'],
+      embers: ['#ff669e', '#ffb3d1', '#ffd9a0', '#ffffff']
     },
     violet: {
-      accent: '#c084fc',
-      accentGlow: 'rgba(192, 132, 252, 0.45)',
-      accentSoft: 'rgba(192, 132, 252, 0.22)',
-      bgCenter: [28, 12, 48],
-      bgMid: [10, 6, 24],
-      bgEdge: [3, 2, 10],
-      petalStops: [
-        [86, 20, 148],
-        [148, 46, 226],
-        [198, 96, 255],
-        [232, 160, 255],
-        [248, 214, 255],
-        [255, 250, 255]
-      ],
-      stemStops: [
-        [14, 112, 118],
-        [40, 192, 188],
-        [108, 242, 232],
-        [210, 255, 250]
-      ],
-      core: [186, 242, 255],
-      firefly: [232, 180, 255]
+      accent: '#f032e6', nebula: '98,20,148,0.24',
+      petals: ['#2e065c', '#5b0ca3', '#8c17d9', '#c81be8', '#f029b8', '#ff4599', '#ff79c6', '#8ce9ff', '#38ecff', '#e8ffff'],
+      stem: ['#05381b', '#0a7a38', '#15d160', '#8cffb3'],
+      embers: ['#38ecff', '#f029b8', '#b967ff', '#ffffff']
     },
     golden: {
-      accent: '#fbbf24',
-      accentGlow: 'rgba(251, 191, 36, 0.45)',
-      accentSoft: 'rgba(251, 191, 36, 0.22)',
-      bgCenter: [36, 20, 10],
-      bgMid: [14, 8, 12],
-      bgEdge: [4, 2, 8],
-      petalStops: [
-        [140, 52, 12],
-        [214, 112, 22],
-        [252, 174, 48],
-        [255, 218, 116],
-        [255, 242, 188],
-        [255, 253, 240]
-      ],
-      stemStops: [
-        [34, 114, 58],
-        [78, 184, 96],
-        [148, 234, 144],
-        [220, 255, 206]
-      ],
-      core: [255, 246, 196],
-      firefly: [255, 226, 142]
+      accent: '#f59e0b', nebula: '130,74,12,0.22',
+      petals: ['#4a1803', '#7a2c05', '#ad4606', '#d96d08', '#f59514', '#ffb42e', '#ffcf5c', '#ffe494', '#fff3c4', '#ffffff'],
+      stem: ['#2b2e0c', '#545c17', '#8a9427', '#d8de6c'],
+      embers: ['#ffb732', '#ffe082', '#ff8a4c', '#ffffff']
     },
     sapphire: {
-      accent: '#38bdf8',
-      accentGlow: 'rgba(56, 189, 248, 0.45)',
-      accentSoft: 'rgba(56, 189, 248, 0.22)',
-      bgCenter: [10, 24, 48],
-      bgMid: [5, 11, 26],
-      bgEdge: [2, 4, 10],
-      petalStops: [
-        [24, 58, 168],
-        [44, 114, 240],
-        [78, 176, 255],
-        [144, 222, 255],
-        [212, 244, 255],
-        [246, 253, 255]
-      ],
-      stemStops: [
-        [14, 116, 122],
-        [38, 194, 196],
-        [106, 242, 238],
-        [206, 255, 252]
-      ],
-      core: [224, 248, 255],
-      firefly: [152, 228, 255]
+      accent: '#38bdf8', nebula: '18,66,148,0.24',
+      petals: ['#091347', '#10297d', '#1945b8', '#2468eb', '#3390ff', '#4ab8ff', '#78d8ff', '#a8ecff', '#d9f8ff', '#ffffff'],
+      stem: ['#06313d', '#0c5c6e', '#1497ad', '#6ef0ff'],
+      embers: ['#38bdf8', '#a5f3fc', '#818cf8', '#ffffff']
     },
-    sakura: {
-      accent: '#fb7185',
-      accentGlow: 'rgba(251, 113, 133, 0.45)',
-      accentSoft: 'rgba(251, 113, 133, 0.22)',
-      bgCenter: [36, 14, 28],
-      bgMid: [14, 6, 18],
-      bgEdge: [4, 2, 9],
-      petalStops: [
-        [156, 36, 74],
-        [232, 82, 124],
-        [255, 134, 166],
-        [255, 186, 208],
-        [255, 228, 238],
-        [255, 250, 252]
-      ],
-      stemStops: [
-        [26, 118, 78],
-        [62, 192, 128],
-        [132, 240, 178],
-        [214, 255, 228]
-      ],
-      core: [255, 236, 186],
-      firefly: [255, 212, 228]
+    aurora: {
+      accent: '#a855f7', nebula: '62,42,136,0.24',
+      petals: ['#ff3377', '#ff6b3d', '#ffd23f', '#52f295', '#1ce8d5', '#29a8ff', '#6c5ce7', '#c43dff', '#ff47c2', '#ffe6ff'],
+      stem: ['#06423d', '#0f7d72', '#26cfa9', '#99ffea'],
+      embers: ['#52f295', '#29a8ff', '#ff47c2', '#ffffff']
     }
   };
 
-  const CHARSETS = {
-    code: ['{', '}', '<', '>', '/', '*', '+', ';', '=', '(', ')', '0', '1', ':', '·', '~'],
-    celestial: ['✦', '✧', '♡', '✿', '⋆', '·', '°', '*', '+', '◦', '∗'],
-    binary: ['0', '1', '0', '1', '·', ':', '°', '+', '1', '0'],
-    dedication: ['M', 'I', 'N', 'E', 'G', 'R', 'I', 'T', 'A', '♡', '✦']
+  const SYMBOL_SETS = {
+    code: Array.from('01{}<>/;=+*#'),
+    math: Array.from('∑π∞λφ∂∫√Δ≈'),
+    poetic: Array.from('♥✦✧·°❀*⋆'),
+    spark: Array.from('✦·✧◦')
   };
 
-  // --------------------------------------------------------------------------
-  // 3. Utilidades matemáticas y PRNG determinista
-  // --------------------------------------------------------------------------
-  function mulberry32(seed) {
-    let a = seed >>> 0;
+  const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+  const goldenAngle = 2.399963229728653;
+  const petalCount = 30;
+  const pivotY = -12;
+  const tau = Math.PI * 2;
+
+  function seededRandom(seed) {
     return () => {
-      a |= 0;
-      a = (a + 0x6d2b79f5) | 0;
-      let t = Math.imul(a ^ (a >>> 15), 1 | a);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      seed = seed * 16807 % 2147483647;
+      return (seed - 1) / 2147483646;
     };
   }
 
-  const clamp = (v, min, max) => (v < min ? min : v > max ? max : v);
-  const lerp = (a, b, t) => a + (b - a) * t;
-  const smoothstep = (e0, e1, x) => {
-    const t = clamp((x - e0) / (e1 - e0), 0, 1);
-    return t * t * (3 - 2 * t);
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const state = {
+    palette: 'neonRose',
+    symbols: 'code',
+    dedication: 'Mi negrita',
+    customDedication: false,
+    caption: true,
+    bloom: 0.88,
+    speed: motionPreference.matches ? 0 : 0.45,
+    glow: 1.15,
+    paused: false,
+    cinemaMode: false,
+    fireflies: true,
+    rotY: -0.28,
+    rotX: 0.34,
+    velX: 0,
+    velY: 0,
+    zoom: 1,
+    targetZoom: 1,
+    pointerX: 0,
+    pointerY: 0,
+    pointerEnergy: 0,
+    time: 0,
+    formation: 0,
+    scatter: 0
   };
 
-  function sampleRamp(stops, t) {
-    const s = clamp(t, 0, 1) * (stops.length - 1);
-    const i = Math.min(stops.length - 2, Math.floor(s));
-    const f = s - i;
-    return [
-      Math.round(lerp(stops[i][0], stops[i + 1][0], f)),
-      Math.round(lerp(stops[i][1], stops[i + 1][1], f)),
-      Math.round(lerp(stops[i][2], stops[i + 1][2], f))
-    ];
+  const canvas = document.getElementById('scene');
+  const ctx = canvas.getContext('2d', { alpha: false });
+  const atlasCanvas = document.createElement('canvas');
+  const atlasCtx = atlasCanvas.getContext('2d');
+  const cell = 48;
+  let glyphCount = 0;
+  let dedicationColumns = [];
+  const rows = 18;
+
+  function rgb(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
   }
 
-  // --------------------------------------------------------------------------
-  // 4. Atlas de Sprites Luminosos (renderizado ultra-fluido 60 FPS)
-  // --------------------------------------------------------------------------
-  class LuminousAtlas {
-    constructor() {
-      this.canvas = document.createElement('canvas');
-      this.ctx = this.canvas.getContext('2d');
-      this.cell = 48;
-      this.petalRows = 7;
-      this.stemRows = 4;
-      this.glyphs = [];
-    }
+  function rebuildAtlas() {
+    const palette = PALETTES[state.palette];
+    const symbols = SYMBOL_SETS[state.symbols];
+    const dedication = state.customDedication
+      ? Array.from(state.dedication.trim()).filter((ch) => !/\s/u.test(ch)) : [];
+    const glyphs = [...new Set([...symbols, ...dedication])];
+    dedicationColumns = dedication.map((ch) => glyphs.indexOf(ch));
+    glyphCount = glyphs.length;
+    atlasCanvas.width = cell * glyphCount;
+    atlasCanvas.height = cell * rows;
+    const colors = [...palette.petals, ...palette.stem, ...palette.embers];
 
-    build(palette, glyphs) {
-      this.glyphs = glyphs.length ? glyphs : CHARSETS.code;
-      const totalRows = this.petalRows + this.stemRows + 2; // +core +orbs
-      const totalCols = Math.max(this.glyphs.length, 6);
-      const cs = this.cell;
-      const half = cs * 0.5;
+    colors.forEach((color, row) => {
+      const [r, g, b] = rgb(color);
+      const cy = row * cell + cell / 2;
+      glyphs.forEach((glyph, col) => {
+        const cx = col * cell + cell / 2;
+        const isSpark = state.symbols === 'spark' && col < symbols.length;
+        const halo = atlasCtx.createRadialGradient(cx, cy, 0.5, cx, cy, cell * 0.44);
+        halo.addColorStop(0, 'rgba(' + [Math.min(r + 90, 255), Math.min(g + 90, 255), Math.min(b + 90, 255), isSpark ? 0.55 : 0.34] + ')');
+        halo.addColorStop(0.32, 'rgba(' + [r, g, b, isSpark ? 0.34 : 0.21] + ')');
+        halo.addColorStop(0.68, 'rgba(' + [r, g, b, 0.055] + ')');
+        halo.addColorStop(1, 'rgba(' + [r, g, b, 0] + ')');
+        atlasCtx.fillStyle = halo;
+        atlasCtx.fillRect(col * cell, row * cell, cell, cell);
 
-      this.canvas.width = totalCols * cs;
-      this.canvas.height = totalRows * cs;
-      const ctx = this.ctx;
-      ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
+        atlasCtx.save();
+        atlasCtx.textAlign = 'center';
+        atlasCtx.textBaseline = 'middle';
+        atlasCtx.font = state.symbols === 'code'
+          ? '600 21px "JetBrains Mono", monospace'
+          : '600 21px "Inter", "Segoe UI Symbol", sans-serif';
+        atlasCtx.shadowColor = color;
+        atlasCtx.shadowBlur = 9;
+        atlasCtx.fillStyle = color;
+        atlasCtx.fillText(glyph, cx, cy + 1);
+        const mix = row >= 7 ? 0.65 : row >= 4 ? 0.38 : 0.2;
+        atlasCtx.shadowBlur = 2;
+        atlasCtx.fillStyle = 'rgb(' + [r, g, b].map((v) => Math.round(v + (255 - v) * mix)) + ')';
+        atlasCtx.fillText(glyph, cx, cy + 1);
+        atlasCtx.restore();
+      });
+    });
 
-      const paintRow = (rowIdx, rgb, haloAlpha, blurPx) => {
-        const [r, g, b] = rgb;
-        for (let c = 0; c < this.glyphs.length; c++) {
-          const cx = c * cs + half;
-          const cy = rowIdx * cs + half;
-          const ch = this.glyphs[c];
-
-          // Halo radial luminoso suave detrás del carácter
-          const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, half * 0.94);
-          grad.addColorStop(0, `rgba(${r},${g},${b},${haloAlpha})`);
-          grad.addColorStop(0.45, `rgba(${r},${g},${b},${haloAlpha * 0.34})`);
-          grad.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx.fillStyle = grad;
-          ctx.fillRect(c * cs, rowIdx * cs, cs, cs);
-
-          // Glifo brillante
-          ctx.save();
-          ctx.font = '600 19px "JetBrains Mono", monospace';
-          ctx.shadowColor = `rgba(${r},${g},${b},0.92)`;
-          ctx.shadowBlur = blurPx;
-          ctx.fillStyle = `rgb(${Math.min(255, r + 35)},${Math.min(255, g + 35)},${Math.min(255, b + 35)})`;
-          ctx.fillText(ch, cx, cy + 1);
-          ctx.restore();
-        }
-      };
-
-      for (let i = 0; i < this.petalRows; i++) {
-        const t = i / (this.petalRows - 1);
-        const rgb = sampleRamp(palette.petalStops, t);
-        paintRow(i, rgb, 0.32 + t * 0.44, 6 + t * 7);
-      }
-
-      for (let i = 0; i < this.stemRows; i++) {
-        const t = i / (this.stemRows - 1);
-        const rgb = sampleRamp(palette.stemStops, t);
-        paintRow(this.petalRows + i, rgb, 0.28 + t * 0.38, 6 + t * 5);
-      }
-
-      const coreRow = this.petalRows + this.stemRows;
-      paintRow(coreRow, palette.core, 0.68, 12);
-
-      // Fila de orbes bokeh luminosos (pétalo, destello blanco, núcleo, tallo, luciérnaga, estela)
-      const orbRow = coreRow + 1;
-      const orbColors = [
-        palette.petalStops[2],
-        palette.petalStops[5],
-        palette.core,
-        palette.stemStops[2],
-        palette.firefly,
-        palette.petalStops[3]
-      ];
-      for (let c = 0; c < orbColors.length; c++) {
-        const [r, g, b] = orbColors[c];
-        const cx = c * cs + half;
-        const cy = orbRow * cs + half;
-        const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, half * 0.96);
-        grad.addColorStop(0, 'rgba(255,255,255,0.98)');
-        grad.addColorStop(0.22, `rgba(${r},${g},${b},0.85)`);
-        grad.addColorStop(0.56, `rgba(${r},${g},${b},0.24)`);
-        grad.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = grad;
-        ctx.fillRect(c * cs, orbRow * cs, cs, cs);
-      }
-    }
+    const [r, g, b] = rgb(palette.accent);
+    const root = document.documentElement.style;
+    root.setProperty('--accent', palette.accent);
+    root.setProperty('--accent-glow', 'rgba(' + [r, g, b, 0.45] + ')');
+    root.setProperty('--accent-soft', 'rgba(' + [r, g, b, 0.22] + ')');
   }
 
-  // --------------------------------------------------------------------------
-  // 5. Geometría 3D de la Rosa Luminosa (32 capas en filotaxis áurea 137.5°)
-  // --------------------------------------------------------------------------
-  const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
-
-  function evalStem(t) {
-    const y = -0.08 - t * 2.55;
-    const x = Math.sin(t * Math.PI * 1.15) * 0.22 - t * 0.08;
-    const z = Math.cos(t * Math.PI * 0.9) * 0.08 - 0.08;
-    return { x, y, z };
+  // Coordenadas del ejemplo en unidades de su cámara (distancia 455).
+  function evaluatePetal(p) {
+    const { petal, t, u, v } = p;
+    const width = Math.pow(v, 0.48) * Math.pow(Math.sin(v * Math.PI), 0.42);
+    const phi = petal * goldenAngle + u * width * (1.95 - 0.88 * t) * 0.5;
+    const openness = 0.20 + 0.80 * state.bloom;
+    const attach = 2.2 + 9.2 * Math.pow(t, 1.25);
+    const spread = Math.pow(v, 0.72) * (13.5 + 65 * Math.pow(t, 1.12) * openness);
+    const bowl = Math.sin(v * Math.PI) * (5.5 + 16.5 * Math.pow(t, 0.85)) * (1 - 0.52 * u * u);
+    const lip = Math.max(0, (v - 0.58) / 0.42);
+    const curl = lip * lip * (6.5 + 25 * t * openness) * (0.45 + 0.55 * Math.cos(u * Math.PI * 0.9));
+    const ruffle = Math.sin(u * Math.PI * 2.5 + petal * 1.9) * Math.pow(v, 2.4) * (2 + 4.8 * t);
+    const radius = attach + spread + bowl + curl + ruffle;
+    const height = 74 + 38 * Math.sin(t * Math.PI * 0.82 + 0.18);
+    const tilt = Math.min(1.24, 0.10 + 0.82 * Math.pow(t, 1.18) * state.bloom);
+    const drop = lip * lip * (4.5 + 23 * t * openness) * (0.5 + 0.5 * Math.cos(u * Math.PI * 0.75));
+    const peak = (1 - u * u) * 6.5 * Math.sin(v * Math.PI * 0.85);
+    const cos = Math.cos(phi);
+    const sin = Math.sin(phi);
+    const ny = 0.25 + 0.55 * Math.sin(tilt) + lip * 0.35;
+    const normalRadius = Math.sqrt(Math.max(0.01, 1 - ny * ny * 0.45));
+    const normalLength = Math.hypot(normalRadius, ny);
+    p.tx = radius * cos;
+    p.ty = 26 - 17 * Math.pow(t, 1.2) + height * Math.sin(v * Math.PI * 0.54) * Math.cos(tilt) - drop + peak - pivotY;
+    p.tz = radius * sin;
+    p.nx = cos * normalRadius / normalLength;
+    p.ny = ny / normalLength;
+    p.nz = sin * normalRadius / normalLength;
   }
 
-  function buildLuminousRose(totalCount) {
-    const rand = mulberry32(20261126);
-    const pts = [];
+  function stemCenter(s) {
+    return {
+      x: Math.sin(s * Math.PI * 1.12) * 14 + s * 7,
+      y: 8 - s * 192 - pivotY,
+      z: Math.cos(s * Math.PI * 0.85) * 8 - 8
+    };
+  }
 
-    const petalBudget = Math.floor(totalCount * 0.70);
-    const coreBudget = Math.floor(totalCount * 0.055);
-    const calyxBudget = Math.floor(totalCount * 0.05);
-    const stemBudget = Math.floor(totalCount * 0.08);
-    const leafBudget = totalCount - petalBudget - coreBudget - calyxBudget - stemBudget;
-
-    // A. 32 pétalos luminosos en espiral áurea con bordes ondulados
-    const numPetals = 32;
-    const weights = [];
-    let wSum = 0;
-    for (let p = 0; p < numPetals; p++) {
-      const lt = p / (numPetals - 1);
-      const w = 0.65 + lt * 1.2;
-      weights.push(w);
-      wSum += w;
+  let particles = [];
+  function buildParticles(count, startDispersed = false) {
+    const rand = seededRandom(137507);
+    const next = [];
+    const emberCount = Math.round(clamp(count * 0.055, 160, 280));
+    const coreCount = Math.round(count * 0.032);
+    const sepalCount = Math.round(count * 0.048);
+    const stemCount = Math.round(count * 0.075);
+    const leafCount = Math.round(count * 0.068);
+    const petalBudget = count - emberCount - coreCount - sepalCount - stemCount - leafCount;
+    function add(p) {
+      const angle = rand() * tau;
+      const radius = 130 + rand() * 260;
+      const altitude = (rand() - 0.5) * 280;
+      if (p.kind === 'petal') evaluatePetal(p);
+      const dispersed = startDispersed && p.kind !== 'ember';
+      p.x = dispersed ? Math.cos(angle) * radius : p.tx;
+      p.y = dispersed ? altitude : p.ty;
+      p.z = dispersed ? Math.sin(angle) * radius : p.tz;
+      p.vx = dispersed ? -Math.sin(angle) * 34 : 0;
+      p.vy = 0;
+      p.vz = dispersed ? Math.cos(angle) * 34 : 0;
+      p.phase = rand() * tau;
+      p.shimmer = 1.4 + rand() * 2.4;
+      p.seed = Math.floor(rand() * 120);
+      p.delay ??= 0.4 + rand() * 0.4;
+      p.order = next.length;
+      next.push(p);
     }
 
-    for (let p = 0; p < numPetals; p++) {
-      const lt = p / (numPetals - 1);
-      const count = Math.max(36, Math.round((weights[p] / wSum) * petalBudget));
-      const azim = p * GOLDEN_ANGLE;
-
-      const pHeight = lerp(0.56, 1.44, Math.pow(lt, 0.78));
-      const pWidth = lerp(0.32, 1.08, Math.pow(lt, 0.85));
-      const baseR = lerp(0.03, 0.30, Math.pow(lt, 1.15));
-      const baseY = lerp(0.22, -0.06, Math.pow(lt, 0.88));
-
-      const openTilt = lerp(0.18, 1.36, Math.pow(lt, 0.92));
-      const budTilt = lerp(0.06, 0.48, Math.pow(lt, 1.1));
-      const curlBack = lerp(0.05, 0.44, Math.pow(lt, 1.1));
-      const cupStr = lerp(0.5, 0.25, lt);
-      const ruffleAmp = lerp(0.015, 0.062, lt);
-      const rufflePhase = rand() * Math.PI * 2;
-
-      for (let i = 0; i < count; i++) {
-        const roll = rand();
-        let u, v, isRim = false;
-
-        if (roll < 0.36) {
-          isRim = true;
-          if (rand() < 0.7) {
-            u = rand() * 2 - 1;
-            v = 0.88 + rand() * 0.12;
-          } else {
-            u = (rand() < 0.5 ? -1 : 1) * (0.86 + rand() * 0.14);
-            v = 0.14 + rand() * 0.86;
-          }
-        } else if (roll < 0.56) {
-          // Nervaduras luminosas
-          const vIdx = Math.floor(rand() * 7);
-          const veinU = ((vIdx / 6) * 2 - 1) * 0.86;
-          v = 0.08 + Math.pow(rand(), 0.75) * 0.9;
-          u = clamp(veinU * (0.4 + 0.6 * Math.sqrt(v)) + (rand() - 0.5) * 0.04, -1, 1);
-        } else {
-          v = Math.pow(rand(), 0.75);
-          u = rand() * 2 - 1;
-        }
-
-        const widthProf = Math.sin(Math.pow(v, 0.68) * Math.PI * 0.94);
-        const topNotch = 1 - 0.08 * Math.exp(-u * u * 16) * smoothstep(0.65, 1.0, v);
-        const localW = u * pWidth * widthProf * 0.54;
-        const localL = v * pHeight * topNotch;
-
-        const arch = Math.sin(v * Math.PI) * (0.18 + 0.12 * (1 - lt));
-        const crossCup = (1 - u * u) * cupStr * (0.28 + 0.72 * Math.sin(v * Math.PI * 0.9));
-        const lipRoll = Math.pow(smoothstep(0.54, 1.0, v), 1.8) * curlBack * (0.55 + 0.45 * u * u);
-        const wave = Math.sin(u * Math.PI * 2.5 + rufflePhase) * ruffleAmp * smoothstep(0.45, 1.0, v);
-
-        const posAtTilt = (tilt) => {
-          const sinT = Math.sin(tilt);
-          const cosT = Math.cos(tilt);
-          const swirl = (1 - lt) * (u * 0.62 + v * 0.34);
-          const rRaw = baseR + localL * sinT + (arch - crossCup * 0.55 + lipRoll + wave) * cosT;
-          const yRaw = baseY + localL * cosT - (lipRoll * 0.75 - arch * 0.35 + wave * 0.3) * sinT;
-          const wrap = (localW / Math.max(0.24, rRaw + 0.24)) * lerp(1.2, 0.76, lt) + swirl * 0.4;
-          const ang = azim + wrap;
-          const rFinal = Math.max(0.02, rRaw + Math.abs(localW) * 0.08);
-          return { x: Math.cos(ang) * rFinal, y: yRaw, z: Math.sin(ang) * rFinal };
-        };
-
-        const o = posAtTilt(openTilt);
-        const b = posAtTilt(budTilt);
-
-        const colorT = isRim
-          ? clamp(0.66 + v * 0.34, 0.62, 1.0)
-          : clamp(0.08 + v * 0.58 + Math.abs(u) * 0.18 + (1 - lt) * 0.12, 0.05, 0.88);
-
-        pts.push({
-          ox: o.x, oy: o.y, oz: o.z,
-          bx: b.x, by: b.y, bz: b.z,
-          kind: 0, // pétalo
-          colorT,
-          isHighlight: isRim,
-          size: isRim ? (0.85 + rand() * 0.45) : (0.68 + rand() * 0.38),
-          alpha: isRim ? 0.86 : 0.48,
-          phase: rand() * Math.PI * 2,
-          glyphSeed: Math.floor(rand() * 999)
+    const weights = Array.from({ length: petalCount }, (_, i) => 0.52 + 0.95 * Math.pow(i / (petalCount - 1), 0.85));
+    const weightSum = weights.reduce((sum, w) => sum + w, 0);
+    let accumulated = 0;
+    for (let petal = 0; petal < petalCount; petal++) {
+      const t = petal / (petalCount - 1);
+      const previous = Math.round(accumulated * petalBudget / weightSum);
+      accumulated += weights[petal];
+      const size = Math.round(accumulated * petalBudget / weightSum) - previous;
+      for (let i = 0; i < size; i++) {
+        const rim = rand() < 0.32;
+        const side = rim && rand() >= 0.72;
+        const u = side ? (rand() < 0.5 ? -1 : 1) * (0.86 + rand() * 0.14) : rand() * 2 - 1;
+        const v = rim ? (side ? 0.25 + rand() * 0.75 : 0.84 + rand() * 0.16) : Math.pow(rand(), 0.72);
+        add({
+          kind: 'petal', petal, t, u, v, rim,
+          color: clamp(t * 0.55 + v * 0.42 + (rim ? 0.18 : 0) - 0.08, 0, 0.999),
+          size: rim ? 0.95 + rand() * 0.45 : 0.74 + rand() * 0.42,
+          delay: t * 0.85 + v * 0.18,
+          hasLetter: rim || (v > 0.42 && rand() < 0.58)
         });
       }
     }
 
-    // B. Corazón luminoso dorado/rosa
-    for (let i = 0; i < coreBudget; i++) {
-      const a = i * GOLDEN_ANGLE;
-      const r = Math.pow(rand(), 0.7) * 0.17;
-      const y = 0.36 + (rand() - 0.3) * 0.24 - r * 0.45;
-      const x = Math.cos(a) * r;
-      const z = Math.sin(a) * r;
-      pts.push({
-        ox: x, oy: y, oz: z,
-        bx: x * 0.55, by: y + 0.08, bz: z * 0.55,
-        kind: 2, // núcleo
-        colorT: 0.95,
-        isHighlight: true,
-        size: 0.82 + rand() * 0.58,
-        alpha: 0.88,
-        phase: rand() * Math.PI * 2,
-        glyphSeed: Math.floor(rand() * 999)
-      });
+    for (let i = 0; i < coreCount; i++) {
+      const f = i / coreCount;
+      const a = i * goldenAngle;
+      const r = 1.5 + Math.sqrt(f) * 14;
+      add({ kind: 'core', tx: r * Math.cos(a), ty: 57 + Math.sin(f * Math.PI) * 32 + (rand() - 0.5) * 12, tz: r * Math.sin(a),
+        color: 0.75 + rand() * 0.24, size: 0.75 + rand() * 0.5, delay: rand() * 0.25 });
     }
 
-    // C. Cáliz y 5 sépalos
-    for (let i = 0; i < calyxBudget; i++) {
-      const s = i % 5;
-      const angBase = (s / 5) * Math.PI * 2 + 0.3;
-      const v = Math.pow(rand(), 0.75);
-      const u = rand() * 2 - 1;
-      const wid = Math.sin(Math.pow(v, 0.55) * Math.PI) * (1 - v * 0.65) * 0.16;
-      const rOut = 0.12 + v * 0.52;
-      const yDrop = -0.07 + Math.sin(v * Math.PI * 0.85) * 0.08 - v * v * 0.26;
-      const ang = angBase + (u * wid) / Math.max(0.16, rOut);
-      const x = Math.cos(ang) * rOut;
-      const z = Math.sin(ang) * rOut;
-      pts.push({
-        ox: x, oy: yDrop, oz: z,
-        bx: Math.cos(ang) * (0.11 + v * 0.2), by: -0.07 + v * 0.32, bz: Math.sin(ang) * (0.11 + v * 0.2),
-        kind: 1, // tallo/verde
-        colorT: 0.35 + v * 0.55,
-        isHighlight: Math.abs(u) > 0.78,
-        size: 0.72 + rand() * 0.32,
-        alpha: 0.64,
-        phase: rand() * Math.PI * 2,
-        glyphSeed: Math.floor(rand() * 999)
-      });
-    }
-
-    // D. Tallo curvado + espinas
-    const thornCount = Math.floor(stemBudget * 0.16);
-    const tubeCount = stemBudget - thornCount;
-    for (let i = 0; i < tubeCount; i++) {
-      const t = rand();
-      const c = evalStem(t);
-      const ang = rand() * Math.PI * 2;
-      const rad = lerp(0.06, 0.044, t);
-      const x = c.x + Math.cos(ang) * rad;
-      const z = c.z + Math.sin(ang) * rad;
-      pts.push({
-        ox: x, oy: c.y, oz: z,
-        bx: x, by: c.y, bz: z,
-        kind: 1,
-        colorT: 0.22 + (1 - t) * 0.52,
-        isHighlight: Math.cos(ang - 0.7) > 0.6,
-        size: 0.72 + rand() * 0.28,
-        alpha: 0.62,
-        phase: rand() * Math.PI * 2,
-        glyphSeed: Math.floor(rand() * 999)
-      });
-    }
-
-    const thorns = [0.16, 0.30, 0.44, 0.58, 0.72, 0.86];
-    for (let i = 0; i < thornCount; i++) {
-      const idx = i % thorns.length;
-      const c = evalStem(thorns[idx]);
-      const dir = idx * 2.2 + 0.5;
+    const receptacle = Math.round(sepalCount * 0.35);
+    for (let i = 0; i < sepalCount; i++) {
       const v = rand();
-      const x = c.x + Math.cos(dir) * (0.05 + v * 0.14);
-      const y = c.y - v * v * 0.05;
-      const z = c.z + Math.sin(dir) * (0.05 + v * 0.14);
-      pts.push({
-        ox: x, oy: y, oz: z,
-        bx: x, by: y, bz: z,
-        kind: 1,
-        colorT: 0.68 + v * 0.3,
-        isHighlight: true,
-        size: 0.64 + rand() * 0.24,
-        alpha: 0.72,
-        phase: rand() * Math.PI * 2,
-        glyphSeed: Math.floor(rand() * 999)
+      const calyx = i < receptacle;
+      const a = calyx ? rand() * tau : ((i - receptacle) % 5) / 5 * tau + 0.35 + (rand() * 2 - 1) * (1 - v) * 0.34;
+      const r = calyx ? 4.5 + Math.sin(v * Math.PI) * 9.5 : 10 + v * 36;
+      const y = calyx ? 15 - v * 22 : 11 + Math.sin(v * Math.PI * 0.7) * 7 - v * v * 28;
+      add({ kind: 'stem', tx: r * Math.cos(a), ty: y - pivotY, tz: r * Math.sin(a),
+        nx: Math.cos(a), ny: calyx ? -0.2 : 0.5, nz: Math.sin(a), color: 0.25 + v * 0.55, size: 0.72 + rand() * 0.36 });
+    }
+
+    for (let i = 0; i < stemCount; i++) {
+      const thorn = i < 48;
+      const thornIndex = Math.floor(i / 8);
+      const s = thorn ? 0.16 + thornIndex / 6 * 0.72 : rand();
+      const d = (i % 8) / 7;
+      const c = stemCenter(s);
+      const a = thorn ? thornIndex * 2.15 + 0.6 : rand() * tau;
+      const r = thorn ? 4 + d * 7.5 : 4.4 - s * 1.1;
+      add({ kind: 'stem', tx: c.x + r * Math.cos(a), ty: c.y - (thorn ? d * d * 4.5 : 0), tz: c.z + r * Math.sin(a),
+        nx: Math.cos(a), ny: 0, nz: Math.sin(a), color: thorn ? 0.65 + d * 0.34 : 0.18 + (1 - s) * 0.52 + Math.cos(a) * 0.15,
+        size: 0.68 + rand() * 0.36, delay: 0.4 + s * 0.55 });
+    }
+
+    const leaves = [
+      { s: 0.36, yaw: 0.42, roll: 0.28, length: 68, width: 27 },
+      { s: 0.61, yaw: 3.48, roll: -0.32, length: 78, width: 31 }
+    ];
+    for (let i = 0; i < leafCount; i++) {
+      const leaf = leaves[i % leaves.length];
+      const c = stemCenter(leaf.s);
+      const a = leaf.yaw;
+      const edge = rand() < 0.38;
+      const u = edge ? (rand() < 0.5 ? -1 : 1) * (0.9 + rand() * 0.1) : rand() * 2 - 1;
+      const v = edge ? 0.08 + rand() * 0.92 : Math.pow(rand(), 0.85);
+      const contour = Math.sin(Math.pow(v, 0.72) * Math.PI);
+      const lx = 8 + v * leaf.length;
+      const lz = u * contour * (1 + 0.11 * Math.abs(Math.sin(v * Math.PI * 8.5))) * leaf.width * 0.5;
+      const ly = Math.sin(v * Math.PI * 0.75) * 14 - v * v * 22 + Math.abs(u) * 4.5 * contour;
+      add({
+        kind: 'stem', tx: c.x + lx * Math.cos(a) - lz * Math.sin(a), ty: c.y + ly + lz * Math.sin(leaf.roll) * 0.4,
+        tz: c.z + lx * Math.sin(a) + lz * Math.cos(a), nx: -Math.sin(a) * 0.35, ny: 0.85, nz: Math.cos(a) * 0.35,
+        color: 0.22 + v * 0.55 + (edge ? 0.22 : 0), size: edge ? 0.82 + rand() * 0.35 : 0.68 + rand() * 0.34,
+        delay: 0.55 + leaf.s * 0.35 + v * 0.22
       });
     }
 
-    // E. 2 ramas de hojas aserradas luminosas en 3D
-    const branches = [
-      { t: 0.36, angle: 0.32, scale: 1.04, droop: 0.18 },
-      { t: 0.62, angle: Math.PI + 0.42, scale: 0.96, droop: 0.22 }
-    ];
-    const perBranch = Math.floor(leafBudget / branches.length);
-    for (let bIdx = 0; bIdx < branches.length; bIdx++) {
-      const br = branches[bIdx];
-      const origin = evalStem(br.t);
-      const count = bIdx === branches.length - 1 ? leafBudget - perBranch * bIdx : perBranch;
-      const leaflets = [
-        { offset: 0.32, yaw: 0, len: 0.88 * br.scale, wid: 0.40 * br.scale, pitch: 0.18 },
-        { offset: 0.18, yaw: 0.90, len: 0.52 * br.scale, wid: 0.25 * br.scale, pitch: 0.08 },
-        { offset: 0.18, yaw: -0.90, len: 0.52 * br.scale, wid: 0.25 * br.scale, pitch: 0.08 }
-      ];
+    for (let i = 0; i < emberCount; i++) {
+      const a = rand() * tau;
+      const r = 55 + rand() * 195;
+      const y = (rand() - 0.5) * 340;
+      add({ kind: 'ember', tx: r * Math.cos(a), ty: y, tz: r * Math.sin(a), angle: a, radius: r,
+        orbit: (rand() < 0.5 ? -1 : 1) * (0.12 + rand() * 0.25), rise: 7 + rand() * 14, color: rand(), size: 0.65 + rand() * 0.75 });
+    }
 
-      for (let i = 0; i < count; i++) {
-        const lfRoll = rand();
-        const lf = lfRoll < 0.52 ? leaflets[0] : lfRoll < 0.76 ? leaflets[1] : leaflets[2];
-        const isEdge = rand() < 0.38;
-        const v = rand();
-        const u = isEdge ? (rand() < 0.5 ? -1 : 1) * (0.86 + rand() * 0.14) : (rand() * 2 - 1);
+    particles = next;
+    document.getElementById('particleBadge').textContent = formatCount(count);
+  }
 
-        const shape = Math.sin(Math.pow(v, 0.62) * Math.PI) * (1 - v * 0.18);
-        const serr = 1 + 0.09 * Math.sin(v * Math.PI * 14) * smoothstep(0.12, 0.85, v);
-        const lx = v * lf.len;
-        const lz = u * lf.wid * shape * serr * 0.5;
-        const ly = Math.abs(u) * 0.065 + Math.sin(v * Math.PI) * 0.10 - v * v * br.droop;
+  const formatCount = (value) => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const starRandom = seededRandom(90210);
+  const stars = Array.from({ length: 160 }, () => ({
+    x: starRandom(), y: starRandom(), size: 0.6 + starRandom() * 1.6,
+    alpha: 0.12 + starRandom() * 0.48, speed: 0.5 + starRandom() * 2.2, phase: starRandom() * tau,
+    dx: (starRandom() - 0.5) * 0.002, dy: -0.0015 - starRandom() * 0.003
+  }));
 
-        const yaw = br.angle + lf.yaw;
-        const cosY = Math.cos(yaw);
-        const sinY = Math.sin(yaw);
-        const px0 = Math.cos(br.angle) * lf.offset;
-        const pz0 = Math.sin(br.angle) * lf.offset;
-        const py0 = lf.offset * 0.2;
+  function renderBackground(target, w, h) {
+    const t = state.time;
+    target.globalCompositeOperation = 'source-over';
+    target.globalAlpha = 1;
+    target.fillStyle = '#040308';
+    target.fillRect(0, 0, w, h);
+    const cx = w * 0.5;
+    const cy = h * 0.48;
+    const grad = target.createRadialGradient(cx, cy, 10, cx, cy, Math.max(11, Math.max(w, h) * 0.68));
+    grad.addColorStop(0, 'rgba(' + PALETTES[state.palette].nebula + ')');
+    grad.addColorStop(0.45, 'rgba(12, 8, 24, 0.14)');
+    grad.addColorStop(1, 'rgba(4, 3, 8, 0)');
+    target.fillStyle = grad;
+    target.fillRect(0, 0, w, h);
+    target.fillStyle = '#ebe6ff';
 
-        const wx = origin.x + px0 + lx * cosY - lz * sinY;
-        const wy = origin.y + py0 + ly + lx * lf.pitch * 0.4;
-        const wz = origin.z + pz0 + lx * sinY + lz * cosY;
+    for (const star of stars) {
+      const x = (((star.x + t * star.dx) % 1 + 1) % 1) * w;
+      const y = (((star.y + t * star.dy) % 1 + 1) % 1) * h;
+      target.globalAlpha = star.alpha * (0.55 + 0.45 * Math.sin(t * star.speed + star.phase));
+      target.beginPath();
+      target.arc(x, y, star.size, 0, tau);
+      target.fill();
+    }
 
-        pts.push({
-          ox: wx, oy: wy, oz: wz,
-          bx: wx, by: wy, bz: wz,
-          kind: 1,
-          colorT: isEdge ? 0.92 : 0.26 + v * 0.52,
-          isHighlight: isEdge,
-          size: isEdge ? (0.82 + rand() * 0.3) : (0.68 + rand() * 0.28),
-          alpha: isEdge ? 0.8 : 0.52,
-          phase: rand() * Math.PI * 2,
-          glyphSeed: Math.floor(rand() * 999)
-        });
+    target.globalAlpha = 1;
+  }
+
+  let viewW = 0;
+  let viewH = 0;
+  let dpr = 1;
+  function resize() {
+    viewW = window.innerWidth;
+    viewH = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(viewW * dpr);
+    canvas.height = Math.round(viewH * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function triggerRebloom() {
+    if (state.paused) setPaused(false);
+    state.scatter = 0.68;
+    state.formation = 0;
+
+    for (const p of particles) {
+      const dx = p.x + (Math.random() - 0.5) * 18;
+      const dy = p.y - 25 + (Math.random() - 0.5) * 18;
+      const dz = p.z + (Math.random() - 0.5) * 18;
+      const length = Math.hypot(dx, dy, dz) || 1;
+      const burst = 140 + Math.random() * 240;
+      p.vx = (dx * burst - dz * 95) / length;
+      p.vy = dy * burst / length + (Math.random() - 0.35) * 90;
+      p.vz = (dz * burst + dx * 95) / length;
+    }
+
+    sound.playSparkleChord();
+  }
+
+  function stepPhysics(dt) {
+    state.time += dt;
+    if (state.scatter > 0) state.scatter = Math.max(0, state.scatter - dt);
+    else state.formation += dt;
+    if (!isDragging) {
+      const frame = Math.min(2, dt * 60);
+      state.rotY += state.velY * frame - state.speed * 0.36 * dt;
+      state.rotX = clamp(state.rotX + state.velX * frame, -1.18, 1.25);
+      const inertia = Math.pow(0.015, dt);
+      state.velY *= inertia;
+      state.velX *= inertia;
+    }
+    state.zoom += (state.targetZoom - state.zoom) * Math.min(1, dt * 8);
+    state.pointerEnergy *= Math.pow(0.012, dt);
+    const t = state.time;
+    const breathe = 1 + Math.sin(t * 1.35) * 0.018;
+    const swayX = Math.sin(t * 0.85) * 3.2;
+    const swayZ = Math.cos(t * 0.68) * 2.4;
+    const damping = Math.pow(state.scatter ? 0.24 : 0.022, dt);
+    const emberDamping = Math.pow(0.18, dt);
+
+    for (const p of particles) {
+      if (p.kind === 'ember') {
+        p.angle += p.orbit * dt;
+        p.ty += p.rise * dt;
+        if (p.ty > 200) { p.ty = -195; p.y = -195; }
+        const x = Math.cos(p.angle) * p.radius + Math.sin(t + p.phase) * 12;
+        const z = Math.sin(p.angle) * p.radius + Math.cos(t * 0.8 + p.phase) * 12;
+        p.vx = (p.vx + (x - p.x) * 2.2 * dt) * emberDamping;
+        p.vy = (p.vy + (p.ty - p.y) * 2.2 * dt) * emberDamping;
+        p.vz = (p.vz + (z - p.z) * 2.2 * dt) * emberDamping;
+      } else {
+        if (!state.scatter) {
+          const ramp = clamp((state.formation - p.delay * 0.72) * 1.45, 0.04, 1);
+          const height = clamp((p.ty + 180) / 310, 0, 1);
+          const dx = p.tx * breathe + swayX * height * height - p.x;
+          const dy = p.ty * breathe + Math.sin(t * 1.6 + p.phase) * 1.1 - p.y;
+          const dz = p.tz * breathe + swayZ * height * height - p.z;
+          const spring = 14.5 * ramp + 3;
+          const swirl = dx * dx + dy * dy + dz * dz > 120 ? 2.6 * ramp : 0;
+          p.vx += (dx * spring - dz * swirl) * dt;
+          p.vy += dy * spring * dt;
+          p.vz += (dz * spring + dx * swirl) * dt;
+        }
+
+        p.vx *= damping;
+        p.vy *= damping;
+        p.vz *= damping;
+      }
+
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.z += p.vz * dt;
+    }
+  }
+
+  const depthBins = new Int32Array(256);
+  const nextInDepth = new Int32Array(6000);
+
+  function render(target, w, h, cursor = true) {
+    renderBackground(target, w, h);
+    const t = state.time;
+    const cosY = Math.cos(state.rotY);
+    const sinY = Math.sin(state.rotY);
+    const cosX = Math.cos(state.rotX);
+    const sinX = Math.sin(state.rotX);
+    const cx = w * 0.5;
+    const cy = h * (h < 470 ? 0.43 : 0.46);
+    const focal = 1.06 * Math.min(w * 1.28, h * (h < 470 ? 0.77 : 0.96));
+    const distance = 455 / state.zoom;
+    const baseGlyphs = SYMBOL_SETS[state.symbols].length;
+    const aurora = state.palette === 'aurora';
+    depthBins.fill(-1);
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      if (p.kind === 'ember' && !state.fireflies) continue;
+      const x = p.x * cosY - p.z * sinY;
+      const z1 = p.x * sinY + p.z * cosY;
+      const y = p.y * cosX - z1 * sinX;
+      const z = p.y * sinX + z1 * cosX;
+      const depth = distance - z;
+      if (depth < 35) continue;
+      const scale = focal / depth;
+      let sx = cx + x * scale;
+      let sy = cy - y * scale;
+      if (sx < -40 || sx > w + 40 || sy < -40 || sy > h + 40) continue;
+
+      if (cursor && state.pointerEnergy > 0.02 && !isDragging) {
+        const dx = sx - state.pointerX;
+        const dy = sy - state.pointerY;
+        const distanceToCursor = Math.hypot(dx, dy);
+        if (distanceToCursor > 1 && distanceToCursor < 92) {
+          const repulsion = (1 - distanceToCursor / 92) ** 2 * 22 * state.pointerEnergy / distanceToCursor;
+          sx += dx * repulsion;
+          sy += dy * repulsion;
+        }
+      }
+
+      p.sx = sx;
+      p.sy = sy;
+      const depthFade = clamp((z + 220) / 360, 0.24, 1.05);
+      const twinkle = 0.78 + 0.22 * Math.sin(t * p.shimmer + p.phase);
+      const wave = 0.5 + 0.5 * Math.sin(t * 2.1 - (p.t || 0) * 5.2 + p.phase * 0.35);
+      const ded = p.hasLetter && dedicationColumns.length > 0;
+      const ambientGlyph = (p.seed + Math.floor((t + p.phase) * (0.24 + p.shimmer * 0.09))) % baseGlyphs;
+      p.col = ded ? dedicationColumns[p.order % dedicationColumns.length] : ambientGlyph;
+
+      if (p.kind === 'petal' || p.kind === 'stem') {
+        const nx = p.nx * cosY - p.nz * sinY;
+        const nz1 = p.nx * sinY + p.nz * cosY;
+        const ny = p.ny * cosX - nz1 * sinX;
+        const nz = p.ny * sinX + nz1 * cosX;
+        const light = Math.max(0, nx * 0.44 + ny * 0.72 + nz * 0.54);
+        if (p.kind === 'petal') {
+          const rim = Math.pow(1 - clamp(Math.abs(nz), 0, 1), 1.65);
+          const warmth = p.t < 0.32 ? (1 - p.t / 0.32) * 0.42 : 0;
+          const energy = 0.24 + light * 0.48 + rim * 0.46 + warmth + wave * 0.16;
+          const tone = aurora ? (p.t * 0.75 + p.v * 0.35 + t * 0.12 + p.petal * 0.03) % 1
+            : clamp(p.color * 0.68 + energy * 0.38 - 0.12, 0, 0.999);
+          p.row = Math.floor(tone * 10);
+          p.opacity = clamp((0.18 + energy * 0.46) * depthFade * twinkle * state.glow * (p.rim ? 1.24 : 0.88) * (ded ? 1.26 : 1), 0.06, 0.96);
+          p.drawSize = scale * p.size * (ded ? 15.5 : 13.8) * (0.88 + state.glow * 0.16);
+        } else {
+          p.row = 10 + Math.floor(clamp(p.color * 0.65 + light * 0.45, 0, 0.999) * 4);
+          p.opacity = clamp((0.24 + light * 0.48) * depthFade * twinkle * state.glow, 0.08, 0.9);
+          p.drawSize = scale * p.size * 12.6 * (0.88 + state.glow * 0.14);
+        }
+      } else if (p.kind === 'core') {
+        p.row = aurora ? Math.floor(((t * 0.25 + p.color) % 1) * 10) : Math.min(9, 7 + Math.floor(p.color * 3));
+        p.opacity = clamp((0.42 + wave * 0.42) * depthFade * twinkle * state.glow, 0.1, 0.98);
+        p.drawSize = scale * p.size * 14.5 * (0.85 + state.glow * 0.2);
+      } else {
+        p.row = 14 + Math.floor(p.color * 4);
+        const life = Math.sin(clamp((p.ty + 195) / 395, 0, 1) * Math.PI);
+        p.opacity = clamp(life * (0.3 + 0.65 * twinkle) * depthFade * state.glow, 0.02, 0.96);
+        p.drawSize = scale * p.size * 13.2 * (0.9 + state.glow * 0.2);
+      }
+
+      const bucket = clamp(Math.floor((z + 260) * 255 / 520), 0, 255);
+      nextInDepth[i] = depthBins[bucket];
+      depthBins[bucket] = i;
+    }
+
+    target.globalCompositeOperation = 'lighter';
+    for (const head of depthBins) {
+      for (let i = head; i !== -1; i = nextInDepth[i]) {
+        const p = particles[i];
+        const size = p.drawSize;
+        if (size < 1.2 || p.opacity <= 0.02) continue;
+        target.globalAlpha = p.opacity;
+        target.drawImage(atlasCanvas, p.col * cell, p.row * cell, cell, cell, p.sx - size / 2, p.sy - size / 2, size, size);
       }
     }
 
-    while (pts.length < totalCount) {
-      const a = rand() * Math.PI * 2;
-      const r = rand() * 0.16;
-      const y = 0.35 + (rand() - 0.5) * 0.2;
-      pts.push({
-        ox: Math.cos(a) * r, oy: y, oz: Math.sin(a) * r,
-        bx: Math.cos(a) * r * 0.6, by: y, bz: Math.sin(a) * r * 0.6,
-        kind: 2, colorT: 0.95, isHighlight: true, size: 0.85, alpha: 0.85,
-        phase: rand() * Math.PI * 2, glyphSeed: Math.floor(rand() * 999)
-      });
+    if (cursor && state.pointerEnergy > 0.02 && !isDragging) {
+      const [r, g, b] = rgb(PALETTES[state.palette].accent);
+      const halo = target.createRadialGradient(state.pointerX, state.pointerY, 2, state.pointerX, state.pointerY, 72);
+      halo.addColorStop(0, 'rgba(255,255,255,' + (0.22 * state.pointerEnergy) + ')');
+      halo.addColorStop(0.35, 'rgba(' + [r, g, b, 0.14 * state.pointerEnergy] + ')');
+      halo.addColorStop(1, 'rgba(' + [r, g, b, 0] + ')');
+      target.globalAlpha = 1;
+      target.fillStyle = halo;
+      target.fillRect(state.pointerX - 72, state.pointerY - 72, 144, 144);
     }
-    if (pts.length > totalCount) pts.length = totalCount;
-    return pts;
+
+    target.globalAlpha = 1;
+    target.globalCompositeOperation = 'source-over';
   }
 
-  // --------------------------------------------------------------------------
-  // 6. Motor de Audio Ambiental Cinematográfico (Reverb Estéreo + Pad + Arpa)
-  // --------------------------------------------------------------------------
   class CinematicSoundscape {
     constructor() {
       this.ctx = null;
@@ -793,226 +789,36 @@
     }
   }
 
-  // --------------------------------------------------------------------------
-  // 7. Inicialización de Lienzo, Estado y Partículas
-  // --------------------------------------------------------------------------
-  const canvas = document.getElementById('scene');
-  const ctx = canvas.getContext('2d', { alpha: false });
-  const orbitLayer = document.getElementById('orbitLayer');
-
-  const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth < 700;
-  const PARTICLE_COUNT = isMobile ? 4200 : 6800;
-  const STAR_COUNT = isMobile ? 75 : 140;
-  const FIREFLY_COUNT = isMobile ? 44 : 80;
-  const TRAIL_MAX = 48;
-
-  const state = {
-    paletteKey: 'neonRose',
-    charsetKey: 'code',
-    dedication: 'Mi negrita',
-    bloom: 1.0,
-    targetBloom: 1.0,
-    glow: 1.0,
-    autoRotate: true,
-    orbitMemories: true,
-    firefliesOn: true,
-    cinemaMode: false,
-
-    rotY: 0.45,
-    rotX: 0.25,
-    velY: 0,
-    velX: 0,
-    zoom: isMobile ? 0.86 : 1.04,
-    targetZoom: isMobile ? 0.86 : 1.04,
-
-    rebloomProgress: 0,
-    pointerX: -9999,
-    pointerY: -9999,
-    pointerEnergy: 0,
-
-    // Transición suave de color de fondo
-    bgCenter: [...PALETTES.neonRose.bgCenter],
-    bgMid: [...PALETTES.neonRose.bgMid],
-    bgEdge: [...PALETTES.neonRose.bgEdge]
-  };
-
-  const model = buildLuminousRose(PARTICLE_COUNT);
-  const atlas = new LuminousAtlas();
   const sound = new CinematicSoundscape();
 
-  // Arrays físicos de partículas
-  const px = new Float32Array(PARTICLE_COUNT);
-  const py = new Float32Array(PARTICLE_COUNT);
-  const pz = new Float32Array(PARTICLE_COUNT);
-  const vx = new Float32Array(PARTICLE_COUNT);
-  const vy = new Float32Array(PARTICLE_COUNT);
-  const vz = new Float32Array(PARTICLE_COUNT);
-  const sx0 = new Float32Array(PARTICLE_COUNT);
-  const sy0 = new Float32Array(PARTICLE_COUNT);
-  const sz0 = new Float32Array(PARTICLE_COUNT);
-
-  // Ordenamiento de profundidad O(N) en 200 cubetas
-  const BUCKETS = 200;
-  const projX = new Float32Array(PARTICLE_COUNT);
-  const projY = new Float32Array(PARTICLE_COUNT);
-  const projScale = new Float32Array(PARTICLE_COUNT);
-  const projDepth = new Float32Array(PARTICLE_COUNT);
-  const bucketHead = new Int32Array(BUCKETS);
-  const nextIdx = new Int32Array(PARTICLE_COUNT);
-
-  // Estrellas cósmicas de fondo
-  const stars = Array.from({ length: STAR_COUNT }, () => ({
-    x: Math.random(),
-    y: Math.random(),
-    r: 0.5 + Math.random() * 1.35,
-    phase: Math.random() * Math.PI * 2,
-    speed: 0.8 + Math.random() * 1.8
-  }));
-
-  // Luciérnagas en órbita
-  const fireflies = Array.from({ length: FIREFLY_COUNT }, (_, i) => ({
-    angle: (i / FIREFLY_COUNT) * Math.PI * 2 + Math.random() * 0.4,
-    radius: 0.95 + Math.random() * 2.1,
-    y: -2.2 + Math.random() * 4.2,
-    speed: 0.14 + Math.random() * 0.28,
-    driftY: 0.15 + Math.random() * 0.28,
-    size: 0.5 + Math.random() * 0.95,
-    phase: Math.random() * Math.PI * 2
-  }));
-
-  // Estela luminosa del puntero
-  const trail = [];
-
-  function spawnTrailSpark(x, y) {
-    if (!state.firefliesOn) return;
-    if (trail.length >= TRAIL_MAX) trail.shift();
-    trail.push({
-      x,
-      y,
-      vx: (Math.random() - 0.5) * 0.9,
-      vy: (Math.random() - 0.5) * 0.9 - 0.35,
-      life: 1.0,
-      size: 10 + Math.random() * 12
-    });
-  }
-
-  function triggerRebloom(explosive = true) {
-    state.rebloomProgress = 0;
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
-      const a = Math.random() * Math.PI * 2;
-      const elev = (Math.random() - 0.5) * Math.PI;
-      const dist = 2.6 + Math.random() * 3.6;
-      sx0[i] = Math.cos(a) * Math.cos(elev) * dist;
-      sy0[i] = Math.sin(elev) * dist - 0.25;
-      sz0[i] = Math.sin(a) * Math.cos(elev) * dist;
-
-      if (explosive) {
-        // Explosión en vórtice tangencial
-        vx[i] += Math.cos(a) * 0.18 - Math.sin(a) * 0.14;
-        vy[i] += (Math.random() - 0.42) * 0.22;
-        vz[i] += Math.sin(a) * 0.18 + Math.cos(a) * 0.14;
-      } else {
-        px[i] = sx0[i];
-        py[i] = sy0[i];
-        pz[i] = sz0[i];
-      }
-    }
-    if (explosive) sound.playSparkleChord();
-  }
-
-  function getActiveGlyphs() {
-    if (state.charsetKey === 'dedication') {
-      const clean = state.dedication.trim().replace(/\s+/g, '');
-      if (clean.length > 0) {
-        const arr = Array.from(clean.toUpperCase()).slice(0, 22);
-        arr.push('♡', '✦', '·');
-        return arr;
-      }
-    }
-    return CHARSETS[state.charsetKey] || CHARSETS.code;
-  }
-
-  function rebuildAtlas() {
-    const pal = PALETTES[state.paletteKey] || PALETTES.neonRose;
-    atlas.build(pal, getActiveGlyphs());
-    document.documentElement.style.setProperty('--accent', pal.accent);
-    document.documentElement.style.setProperty('--accent-glow', pal.accentGlow);
-    document.documentElement.style.setProperty('--accent-soft', pal.accentSoft);
-  }
-
-  // Redimensionado HiDPI
-  let viewW = window.innerWidth;
-  let viewH = window.innerHeight;
-  let dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-  function resize() {
-    viewW = window.innerWidth;
-    viewH = window.innerHeight;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.floor(viewW * dpr);
-    canvas.height = Math.floor(viewH * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  window.addEventListener('resize', resize);
-  resize();
-
-  rebuildAtlas();
-  triggerRebloom(false);
-
-  // --------------------------------------------------------------------------
-  // 8. Creación de los 6 Medallones de Recuerdos en Órbita 3D
-  // --------------------------------------------------------------------------
-  const orbNodes = MEMORIES.map((mem, idx) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'memory-orb';
-    btn.setAttribute('aria-label', `Abrir ${mem.label}`);
-    btn.innerHTML = `<img src="${mem.thumb}" alt="${mem.label}" loading="eager" /><span class="orb-label">${mem.label}</span>`;
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      openGallery(idx);
-    });
-    orbitLayer.appendChild(btn);
-    return {
-      el: btn,
-      angleOffset: (idx / MEMORIES.length) * Math.PI * 2,
-      yOffset: Math.sin((idx / MEMORIES.length) * Math.PI * 2) * 0.62 - 0.15
-    };
-  });
-
-  // --------------------------------------------------------------------------
-  // 9. Interacción Táctil y Ratón en el Lienzo 3D
-  // --------------------------------------------------------------------------
   let isDragging = false;
   let lastX = 0;
   let lastY = 0;
   let lastTap = 0;
   let pinchDist = 0;
   let pinchZoom = 1;
+  let dragMoved = false;
   const pointers = new Map();
 
   canvas.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
     canvas.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
     if (pointers.size === 1) {
       isDragging = true;
+      dragMoved = false;
+      state.velX = state.velY = 0;
       lastX = e.clientX;
       lastY = e.clientY;
       state.pointerX = e.clientX;
       state.pointerY = e.clientY;
       state.pointerEnergy = 1;
 
-      const now = performance.now();
-      if (now - lastTap < 310) {
-        triggerRebloom(true);
-        showToast('Renaciendo en luz...');
-        lastTap = 0;
-      } else {
-        lastTap = now;
-      }
     } else if (pointers.size === 2) {
       isDragging = false;
+      dragMoved = true;
+      lastTap = 0;
       const p = Array.from(pointers.values());
       pinchDist = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
       pinchZoom = state.targetZoom;
@@ -1023,7 +829,7 @@
     state.pointerX = e.clientX;
     state.pointerY = e.clientY;
     state.pointerEnergy = Math.min(1, state.pointerEnergy + 0.18);
-    if (Math.random() < 0.45) spawnTrailSpark(e.clientX, e.clientY);
+
 
     if (pointers.has(e.pointerId)) {
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -1033,7 +839,7 @@
       const p = Array.from(pointers.values());
       const dist = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
       if (pinchDist > 10) {
-        state.targetZoom = clamp(pinchZoom * (dist / pinchDist), 0.56, 1.9);
+        state.targetZoom = clamp(pinchZoom * (dist / pinchDist), 0.60, 1.88);
       }
       return;
     }
@@ -1041,32 +847,43 @@
     if (!isDragging) return;
     const dx = e.clientX - lastX;
     const dy = e.clientY - lastY;
+    if (Math.abs(dx) + Math.abs(dy) > 5) dragMoved = true;
     lastX = e.clientX;
     lastY = e.clientY;
 
     state.velY = dx * 0.0064;
     state.velX = dy * 0.0046;
     state.rotY += state.velY;
-    state.rotX = clamp(state.rotX + state.velX, -0.82, 1.15);
+    state.rotX = clamp(state.rotX + state.velX, -1.18, 1.25);
   });
 
   function releasePointer(e) {
     pointers.delete(e.pointerId);
     if (pointers.size < 2) pinchDist = 0;
-    if (pointers.size === 0) isDragging = false;
+    if (pointers.size !== 0) return;
+    isDragging = false;
+    if (e.type === 'pointercancel' || e.pointerType !== 'touch' || dragMoved) return;
+    const now = performance.now();
+    if (lastTap && now - lastTap < 310) {
+      triggerRebloom();
+      lastTap = 0;
+    } else {
+      lastTap = now;
+    }
   }
 
   canvas.addEventListener('pointerup', releasePointer);
   canvas.addEventListener('pointercancel', releasePointer);
+  canvas.addEventListener('dblclick', (event) => {
+    if (event.sourceCapabilities?.firesTouchEvents) return;
+    triggerRebloom();
+  });
 
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
-    state.targetZoom = clamp(state.targetZoom * (e.deltaY > 0 ? 0.93 : 1.07), 0.56, 1.9);
+    state.targetZoom = clamp(state.targetZoom * (e.deltaY > 0 ? 0.93 : 1.07), 0.60, 1.88);
   }, { passive: false });
 
-  // --------------------------------------------------------------------------
-  // 10. Galería de Recuerdos (Lightbox + Swipe + Presentación Automática)
-  // --------------------------------------------------------------------------
   const galleryModal = document.getElementById('galleryModal');
   const galleryBackdrop = document.getElementById('galleryBackdrop');
   const galleryImage = document.getElementById('galleryImage');
@@ -1086,6 +903,8 @@
   let galleryOpen = false;
   let currentPhotoIdx = 0;
   let slideshowTimer = null;
+  let photoSwitchTimer = null;
+  let galleryReturnFocus = null;
 
   const thumbButtons = MEMORIES.map((mem, idx) => {
     const btn = document.createElement('button');
@@ -1101,19 +920,21 @@
   function showPhoto(index, instant = false) {
     currentPhotoIdx = (index + MEMORIES.length) % MEMORIES.length;
     const item = MEMORIES[currentPhotoIdx];
+    window.clearTimeout(photoSwitchTimer);
     galleryCounter.textContent = `${currentPhotoIdx + 1} / ${MEMORIES.length}`;
     galleryCaption.textContent = item.caption;
     stageAmbientBg.style.backgroundImage = `url("${item.src}")`;
     thumbButtons.forEach((b, i) => b.classList.toggle('active', i === currentPhotoIdx));
 
     if (instant) {
+      galleryImage.classList.remove('switching');
       galleryImage.src = item.src;
       galleryImage.alt = item.label;
       return;
     }
 
     galleryImage.classList.add('switching');
-    window.setTimeout(() => {
+    photoSwitchTimer = window.setTimeout(() => {
       galleryImage.src = item.src;
       galleryImage.alt = item.label;
       galleryImage.classList.remove('switching');
@@ -1134,11 +955,14 @@
   }
 
   function openGallery(startIndex = 0) {
+    galleryReturnFocus = document.activeElement;
     galleryOpen = true;
+    syncCarousel();
     setPanelOpen(false);
     showPhoto(startIndex, true);
     galleryModal.classList.remove('hidden');
     btnMemories.classList.add('active');
+    btnCloseGallery.focus();
     sound.playSparkleChord();
   }
 
@@ -1147,9 +971,11 @@
     setSlideshow(false);
     galleryModal.classList.add('hidden');
     btnMemories.classList.remove('active');
+    syncCarousel();
+    if (galleryReturnFocus instanceof HTMLElement) galleryReturnFocus.focus();
   }
 
-  btnMemories.addEventListener('click', () => openGallery(currentPhotoIdx));
+  btnMemories.addEventListener('click', () => openGallery(carouselIndex));
   btnCloseGallery.addEventListener('click', closeGallery);
   galleryBackdrop.addEventListener('click', closeGallery);
   btnPrevPhoto.addEventListener('click', () => showPhoto(currentPhotoIdx - 1));
@@ -1170,450 +996,319 @@
     }
   }, { passive: true });
 
-  // --------------------------------------------------------------------------
-  // 11. Panel de Estudio, Audio, Modo Cine y Exportar PNG
-  // --------------------------------------------------------------------------
-  const studioPanel = document.getElementById('studioPanel');
-  const btnTogglePanel = document.getElementById('btnTogglePanel');
-  const btnClosePanel = document.getElementById('btnClosePanel');
-  const btnAudio = document.getElementById('btnAudio');
-  const iconAudioOff = document.getElementById('iconAudioOff');
-  const iconAudioOn = document.getElementById('iconAudioOn');
-  const btnCinema = document.getElementById('btnCinema');
-  const btnExitCinema = document.getElementById('btnExitCinema');
-  const dedicationInput = document.getElementById('dedicationInput');
-  const dedicationRibbon = document.getElementById('dedicationRibbon');
-  const bloomSlider = document.getElementById('bloomSlider');
-  const bloomValue = document.getElementById('bloomValue');
-  const glowSlider = document.getElementById('glowSlider');
-  const glowValue = document.getElementById('glowValue');
-  const chkAutoRotate = document.getElementById('chkAutoRotate');
-  const chkOrbitMemories = document.getElementById('chkOrbitMemories');
-  const chkFireflies = document.getElementById('chkFireflies');
-  const btnRebloom = document.getElementById('btnRebloom');
-  const btnSavePng = document.getElementById('btnSavePng');
-  const toastEl = document.getElementById('toast');
+
+  const byId = (id) => document.getElementById(id);
+  const studioPanel = byId('studioPanel');
+  const btnTogglePanel = byId('btnTogglePanel');
+  const btnAudio = byId('btnAudio');
+  const btnPanelAudio = byId('btnPanelAudio');
+  const btnPause = byId('btnPause');
+  const btnCinema = byId('btnCinema');
+  const btnExitCinema = byId('btnExitCinema');
+  const dedicationInput = byId('dedicationInput');
+  const dedicationRibbon = byId('dedicationRibbon');
+  const clearDedication = byId('clearDedication');
+  const toastEl = byId('toast');
+  const memoryCarousel = byId('memoryCarousel');
+  const memoryPreview = byId('memoryPreview');
+  const memoryImage = byId('memoryImage');
+  const memoryCaption = byId('memoryCaption');
+  const chkCarousel = byId('chkCarousel');
+  const paletteButtons = [...document.querySelectorAll('[data-palette]')];
+  const symbolButtons = [...document.querySelectorAll('[data-charset]')];
 
   let toastTimer = null;
-  function showToast(msg) {
-    toastEl.textContent = msg;
+  function showToast(message) {
+    toastEl.textContent = message;
     toastEl.classList.add('show');
-    if (toastTimer) clearTimeout(toastTimer);
+    window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => toastEl.classList.remove('show'), 2500);
   }
 
+  // Un solo botón muestra la foto actual. Entre cambios queda sin contenido visible.
+  const visibleFor = 4800;
+  const betweenPhotos = 900;
+  let carouselIndex = 0;
+  let carouselTimer = null;
+  let memoryHover = false;
+  let memoryFocus = false;
+
+  const preloaded = MEMORIES.map((memory) => {
+    const img = new Image();
+    img.src = memory.src;
+    return img;
+  });
+
+  function showMemory() {
+    const item = MEMORIES[carouselIndex];
+    memoryImage.src = item.src;
+    memoryCaption.textContent = item.caption;
+    memoryPreview.setAttribute('aria-label', 'Abrir ' + item.label + ' en la galería. ' + item.caption);
+    memoryPreview.classList.remove('is-between');
+  }
+
+  function syncCarousel() {
+    window.clearTimeout(carouselTimer);
+    const hidden = !chkCarousel.checked || state.cinemaMode || galleryOpen;
+    memoryCarousel.hidden = hidden;
+    if (hidden) return;
+    showMemory();
+
+    if (document.hidden || state.paused || motionPreference.matches || memoryHover || memoryFocus) return;
+    carouselTimer = window.setTimeout(() => {
+      memoryPreview.classList.add('is-between');
+      const upcoming = (carouselIndex + 1) % MEMORIES.length;
+      carouselTimer = window.setTimeout(() => {
+        // Si un archivo todavía se está cargando, deja visible el recuerdo actual.
+        if (!preloaded[upcoming].complete) {
+          syncCarousel();
+          return;
+        }
+        // Salta los recursos fallidos sin detener el carrusel.
+        for (let step = 1; step < MEMORIES.length; step++) {
+          const next = (carouselIndex + step) % MEMORIES.length;
+          if (preloaded[next].naturalWidth > 0) {
+            carouselIndex = next;
+            break;
+          }
+        }
+        syncCarousel();
+      }, betweenPhotos);
+    }, visibleFor);
+  }
+
+  memoryPreview.addEventListener('mouseenter', () => { memoryHover = true; syncCarousel(); });
+  memoryPreview.addEventListener('mouseleave', () => { memoryHover = false; syncCarousel(); });
+  memoryPreview.addEventListener('focus', () => { memoryFocus = true; syncCarousel(); });
+  memoryPreview.addEventListener('blur', () => { memoryFocus = false; syncCarousel(); });
+  memoryPreview.addEventListener('click', () => openGallery(carouselIndex));
+  chkCarousel.addEventListener('change', syncCarousel);
+  document.addEventListener('visibilitychange', syncCarousel);
+  motionPreference.addEventListener('change', syncCarousel);
+
   function setPanelOpen(open) {
     studioPanel.classList.toggle('collapsed', !open);
+    studioPanel.inert = !open;
     btnTogglePanel.classList.toggle('active', open);
     btnTogglePanel.setAttribute('aria-expanded', String(open));
   }
 
-  btnTogglePanel.addEventListener('click', () => {
-    setPanelOpen(studioPanel.classList.contains('collapsed'));
-  });
-  btnClosePanel.addEventListener('click', () => setPanelOpen(false));
-
-  function updateDedicationRibbon() {
-    const txt = state.dedication.trim();
-    if (txt && txt.toLowerCase() !== 'mi negrita') {
-      dedicationRibbon.textContent = `« ${txt} »`;
-      dedicationRibbon.classList.add('visible');
-    } else {
-      dedicationRibbon.textContent = '';
-      dedicationRibbon.classList.remove('visible');
-    }
-  }
-  updateDedicationRibbon();
-
-  document.querySelectorAll('.palette-chip').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.paletteKey = btn.dataset.palette;
-      document.querySelectorAll('.palette-chip').forEach((b) => b.classList.toggle('active', b === btn));
-      rebuildAtlas();
-    });
-  });
-
-  document.querySelectorAll('.pill-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.charsetKey = btn.dataset.charset;
-      document.querySelectorAll('.pill-btn').forEach((b) => b.classList.toggle('active', b === btn));
-      rebuildAtlas();
-    });
-  });
-
-  dedicationInput.addEventListener('input', () => {
-    state.dedication = dedicationInput.value;
-    updateDedicationRibbon();
-    if (state.dedication.trim().length > 0 && state.charsetKey !== 'dedication') {
-      state.charsetKey = 'dedication';
-      document.querySelectorAll('.pill-btn').forEach((b) => {
-        b.classList.toggle('active', b.dataset.charset === 'dedication');
-      });
-    }
-    rebuildAtlas();
-  });
-
-  bloomSlider.addEventListener('input', () => {
-    state.targetBloom = parseFloat(bloomSlider.value);
-    bloomValue.textContent = `${Math.round(state.targetBloom * 100)}%`;
-  });
-
-  glowSlider.addEventListener('input', () => {
-    state.glow = parseFloat(glowSlider.value);
-    glowValue.textContent = `${Math.round(state.glow * 100)}%`;
-  });
-
-  chkAutoRotate.addEventListener('change', () => { state.autoRotate = chkAutoRotate.checked; });
-  chkFireflies.addEventListener('change', () => { state.firefliesOn = chkFireflies.checked; });
-  chkOrbitMemories.addEventListener('change', () => {
-    state.orbitMemories = chkOrbitMemories.checked;
-    orbitLayer.classList.toggle('orbit-hidden', !state.orbitMemories);
-  });
-
-  btnAudio.addEventListener('click', () => {
-    const active = sound.toggle();
-    btnAudio.classList.toggle('active', active);
-    iconAudioOff.classList.toggle('hidden', active);
-    iconAudioOn.classList.toggle('hidden', !active);
-    showToast(active ? 'Música ambiental activada' : 'Audio silenciado');
-  });
-
   function setCinemaMode(enabled) {
+    if (enabled) setPanelOpen(false);
     state.cinemaMode = enabled;
     document.body.classList.toggle('cinema-mode', enabled);
+    byId('topActions').inert = enabled;
     btnExitCinema.classList.toggle('hidden', !enabled);
-    if (enabled) setPanelOpen(false);
+    syncCarousel();
+    (enabled ? btnExitCinema : btnCinema).focus();
   }
+
+  function setPaused(paused) {
+    state.paused = paused;
+    btnPause.textContent = paused ? 'Reanudar' : 'Pausar';
+    btnPause.setAttribute('aria-pressed', String(paused));
+    syncCarousel();
+  }
+
+  function updateActiveButtons(buttons, active) {
+    for (const btn of buttons) {
+      const selected = btn === active;
+      btn.classList.toggle('active', selected);
+      btn.setAttribute('aria-pressed', String(selected));
+    }
+  }
+
+  function updateDedication() {
+    state.dedication = dedicationInput.value.trim();
+    state.customDedication = dedicationInput.value !== dedicationInput.defaultValue && state.dedication.length > 0;
+    const visible = state.caption && state.customDedication;
+    dedicationRibbon.textContent = visible ? '« ' + state.dedication + ' »' : '';
+    dedicationRibbon.hidden = !visible;
+    dedicationRibbon.classList.toggle('visible', visible);
+    clearDedication.hidden = !dedicationInput.value;
+    rebuildAtlas();
+  }
+
+  function toggleAudio() {
+    const active = sound.toggle();
+    btnAudio.setAttribute('aria-pressed', String(active));
+    btnPanelAudio.setAttribute('aria-pressed', String(active));
+    btnAudio.classList.toggle('active', active);
+    btnPanelAudio.textContent = active ? 'Audio activo' : 'Audio apagado';
+    byId('iconAudioOff').classList.toggle('hidden', active);
+    byId('iconAudioOn').classList.toggle('hidden', !active);
+    showToast(active ? 'Música ambiental activada' : 'Audio silenciado');
+  }
+
+  function capturePng() {
+    try {
+      const out = document.createElement('canvas');
+      out.width = viewW * 2;
+      out.height = viewH * 2;
+      const context = out.getContext('2d', { alpha: false });
+      context.setTransform(2, 0, 0, 2, 0, 0);
+      render(context, viewW, viewH, false);
+
+      context.textAlign = 'center';
+      context.shadowColor = 'rgba(255,160,200,0.45)';
+      context.shadowBlur = 12;
+      context.fillStyle = 'rgba(255,248,252,0.95)';
+      context.font = '600 28px "Cormorant Garamond", Georgia, serif';
+      context.fillText('Mi negrita', viewW / 2, viewH - 58, viewW * 0.86);
+      context.font = 'italic 19px "Cormorant Garamond", Georgia, serif';
+      const caption = state.caption && state.customDedication ? state.dedication : 'Incluso sin hablar, pienso en ti.';
+      context.fillText('« ' + caption + ' »', viewW / 2, viewH - 30, viewW * 0.86);
+
+      const link = document.createElement('a');
+      link.download = 'mi-negrita-rosa-generativa.png';
+      link.href = out.toDataURL('image/png');
+      link.click();
+      showToast('Captura PNG guardada');
+    } catch (error) {
+      console.error(error);
+      showToast('No se pudo guardar la captura');
+    }
+  }
+
+  function bindRange(id, target, onChange) {
+    const input = byId(id);
+    input.addEventListener('input', () => onChange(Number(input.value), byId(target)));
+    return input;
+  }
+
+  btnTogglePanel.addEventListener('click', () => setPanelOpen(studioPanel.inert));
+  byId('btnClosePanel').addEventListener('click', () => {
+    setPanelOpen(false);
+    btnTogglePanel.focus();
+  });
   btnCinema.addEventListener('click', () => setCinemaMode(true));
   btnExitCinema.addEventListener('click', () => setCinemaMode(false));
-
-  btnRebloom.addEventListener('click', () => {
-    triggerRebloom(true);
+  btnAudio.setAttribute('aria-pressed', 'false');
+  btnAudio.addEventListener('click', toggleAudio);
+  btnPanelAudio.addEventListener('click', toggleAudio);
+  btnPause.addEventListener('click', () => setPaused(!state.paused));
+  byId('btnRebloom').addEventListener('click', () => {
+    triggerRebloom();
     showToast('Renaciendo en luz...');
   });
+  byId('btnSavePng').addEventListener('click', capturePng);
 
-  btnSavePng.addEventListener('click', () => {
-    const out = document.createElement('canvas');
-    out.width = canvas.width;
-    out.height = canvas.height;
-    const octx = out.getContext('2d');
-    octx.drawImage(canvas, 0, 0);
+  paletteButtons.forEach((btn) => btn.addEventListener('click', () => {
+    state.palette = btn.dataset.palette;
+    updateActiveButtons(paletteButtons, btn);
+    rebuildAtlas();
+  }));
+  symbolButtons.forEach((btn) => btn.addEventListener('click', () => {
+    state.symbols = btn.dataset.charset;
+    updateActiveButtons(symbolButtons, btn);
+    rebuildAtlas();
+  }));
+  dedicationInput.addEventListener('input', updateDedication);
+  clearDedication.addEventListener('click', () => {
+    dedicationInput.value = '';
+    updateDedication();
+    dedicationInput.focus();
+  });
+  byId('chkCaption').addEventListener('change', (event) => {
+    state.caption = event.target.checked;
+    updateDedication();
+  });
+  byId('chkFireflies').addEventListener('change', (event) => {
+    state.fireflies = event.target.checked;
+  });
 
-    octx.save();
-    octx.scale(dpr, dpr);
-    octx.textAlign = 'center';
-    octx.shadowColor = 'rgba(0,0,0,0.85)';
-    octx.shadowBlur = 14;
-    octx.fillStyle = 'rgba(255,248,252,0.95)';
-    octx.font = '600 28px "Cormorant Garamond", Georgia, serif';
-    octx.fillText('Mi negrita', viewW * 0.5, viewH - 58);
-    octx.fillStyle = 'rgba(255,232,244,0.84)';
-    octx.font = 'italic 19px "Cormorant Garamond", Georgia, serif';
-    octx.fillText('« Incluso sin hablar, pienso en ti. »', viewW * 0.5, viewH - 30);
-    octx.restore();
-
-    const a = document.createElement('a');
-    a.download = 'mi-negrita-rosa-luminosa.png';
-    a.href = out.toDataURL('image/png');
-    a.click();
-    showToast('Imagen PNG guardada');
+  bindRange('bloomSlider', 'bloomValue', (value, label) => {
+    state.bloom = value;
+    label.textContent = Math.round(value * 100) + '%';
+    for (const p of particles) {
+      if (p.kind !== 'petal') continue;
+      evaluatePetal(p);
+      if (state.paused) {
+        p.x = p.tx;
+        p.y = p.ty;
+        p.z = p.tz;
+      }
+    }
+  });
+  const speedSlider = bindRange('speedSlider', 'speedValue', (value, label) => {
+    state.speed = value;
+    label.textContent = value.toFixed(2) + '×';
+  });
+  speedSlider.value = state.speed;
+  byId('speedValue').textContent = state.speed.toFixed(2) + '×';
+  bindRange('glowSlider', 'glowValue', (value, label) => {
+    state.glow = value;
+    label.textContent = value.toFixed(2);
+  });
+  let densityTimer = null;
+  bindRange('densitySlider', 'densityValue', (value, label) => {
+    label.textContent = formatCount(value);
+    window.clearTimeout(densityTimer);
+    densityTimer = window.setTimeout(() => buildParticles(value), 90);
   });
 
   window.addEventListener('keydown', (e) => {
-    if (document.activeElement === dedicationInput) return;
     if (galleryOpen) {
       if (e.key === 'Escape') closeGallery();
       if (e.key === 'ArrowRight') showPhoto(currentPhotoIdx + 1);
       if (e.key === 'ArrowLeft') showPhoto(currentPhotoIdx - 1);
+      if (e.key === 'Tab') {
+        const buttons = [...galleryModal.querySelectorAll('button')];
+        const first = buttons[0];
+        const last = buttons[buttons.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
       return;
     }
-    const k = e.key.toLowerCase();
-    if (k === 'h') setCinemaMode(!state.cinemaMode);
-    if (k === 'm') btnAudio.click();
-    if (k === 'r') triggerRebloom(true);
-    if (k === 'g') openGallery(currentPhotoIdx);
+    if (e.altKey || e.ctrlKey || e.metaKey || e.repeat || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    const key = e.key.toLowerCase();
+    if (key === 'h') setCinemaMode(!state.cinemaMode);
+    if (key === 'm') toggleAudio();
+    if (key === 'r') triggerRebloom();
+    if (key === 'g' && !state.cinemaMode) openGallery(carouselIndex);
+    if (e.code === 'Space' && e.target === document.body) {
+      e.preventDefault();
+      setPaused(!state.paused);
+    }
   });
 
-  // --------------------------------------------------------------------------
-  // 12. Bucle Principal de Renderizado 3D (60 FPS)
-  // --------------------------------------------------------------------------
-  let lastFrame = performance.now();
-
+  let lastFrame = 0;
+  let fpsSeconds = 0;
+  let fpsFrames = 0;
+  const fpsCounter = byId('fpsCounter');
   function animate(now) {
     requestAnimationFrame(animate);
-
-    const dt = Math.min(0.038, (now - lastFrame) / 1000);
+    const dt = lastFrame ? (now - lastFrame) / 1000 : 0;
     lastFrame = now;
-    const t = now * 0.001;
+    if (!state.paused) stepPhysics(Math.min(dt, 0.05));
+    render(ctx, viewW, viewH);
 
-    state.bloom = lerp(state.bloom, state.targetBloom, 0.08);
-    state.zoom = lerp(state.zoom, state.targetZoom, 0.1);
-    state.pointerEnergy *= 0.93;
-
-    if (!isDragging) {
-      if (state.autoRotate) state.rotY += dt * 0.25;
-      state.rotY += state.velY;
-      state.rotX = clamp(state.rotX + state.velX, -0.82, 1.15);
-      state.velY *= 0.93;
-      state.velX *= 0.92;
-    }
-
-    state.rebloomProgress = Math.min(1, state.rebloomProgress + dt * 0.56);
-    const formEase = 1 - Math.pow(1 - state.rebloomProgress, 3);
-
-    const pal = PALETTES[state.paletteKey] || PALETTES.neonRose;
-
-    // Transición suave del cielo / nebulosa
-    for (let c = 0; c < 3; c++) {
-      state.bgCenter[c] = lerp(state.bgCenter[c], pal.bgCenter[c], 0.06);
-      state.bgMid[c] = lerp(state.bgMid[c], pal.bgMid[c], 0.06);
-      state.bgEdge[c] = lerp(state.bgEdge[c], pal.bgEdge[c], 0.06);
-    }
-
-    // 1) Fondo cósmico con nebulosa luminosa
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.globalAlpha = 1;
-    const bgGrad = ctx.createRadialGradient(
-      viewW * 0.5, viewH * 0.41, 18,
-      viewW * 0.5, viewH * 0.48, Math.max(viewW, viewH) * 0.72
-    );
-    bgGrad.addColorStop(0, `rgb(${state.bgCenter[0] | 0},${state.bgCenter[1] | 0},${state.bgCenter[2] | 0})`);
-    bgGrad.addColorStop(0.52, `rgb(${state.bgMid[0] | 0},${state.bgMid[1] | 0},${state.bgMid[2] | 0})`);
-    bgGrad.addColorStop(1, `rgb(${state.bgEdge[0] | 0},${state.bgEdge[1] | 0},${state.bgEdge[2] | 0})`);
-    ctx.fillStyle = bgGrad;
-    ctx.fillRect(0, 0, viewW, viewH);
-
-    // Estrellas sutiles de fondo
-    for (let i = 0; i < stars.length; i++) {
-      const s = stars[i];
-      const tw = 0.22 + 0.55 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
-      ctx.globalAlpha = tw;
-      ctx.fillStyle = '#fff5fa';
-      ctx.beginPath();
-      ctx.arc(s.x * viewW, s.y * viewH, s.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // Halo atmosférico radiante detrás de la rosa
-    const auraR = Math.min(viewW, viewH) * 0.44 * state.zoom;
-    const [ar, ag, ab] = pal.petalStops[2];
-    const aura = ctx.createRadialGradient(viewW * 0.5, viewH * 0.41, 0, viewW * 0.5, viewH * 0.41, auraR);
-    aura.addColorStop(0, `rgba(${ar},${ag},${ab},${0.22 * state.glow})`);
-    aura.addColorStop(0.52, `rgba(${ar},${ag},${ab},${0.06 * state.glow})`);
-    aura.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = aura;
-    ctx.fillRect(0, 0, viewW, viewH);
-
-    // 2) Proyección 3D y física de partículas
-    const breeze = Math.sin(t * 0.85) * 0.032;
-    const cosY = Math.cos(state.rotY);
-    const sinY = Math.sin(state.rotY);
-    const cosX = Math.cos(state.rotX + breeze * 0.4);
-    const sinX = Math.sin(state.rotX + breeze * 0.4);
-
-    const fov = Math.min(viewW, viewH) * 0.62 * state.zoom;
-    const camDist = 5.45;
-    const centerX = viewW * 0.5;
-    const centerY = viewH * 0.44;
-    const modelOffsetY = 0.50;
-
-    bucketHead.fill(-1);
-    const minZ = -3.4;
-    const maxZ = 3.4;
-    const invRangeZ = (BUCKETS - 1) / (maxZ - minZ);
-    const bloomBlend = clamp((state.bloom - 0.30) / 0.70, 0, 1.38);
-    const springK = 0.095 + formEase * 0.065;
-    const damping = 0.79;
-    const swirlAmt = (1 - formEase) * 2.8;
-
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
-      const m = model[i];
-      let tx = m.bx + (m.ox - m.bx) * bloomBlend;
-      let ty = m.by + (m.oy - m.by) * bloomBlend + modelOffsetY;
-      let tz = m.bz + (m.oz - m.bz) * bloomBlend;
-
-      const breathe = 1 + Math.sin(t * 1.45 + m.phase) * 0.016;
-      tx *= breathe;
-      tz *= breathe;
-      tx += Math.sin(t * 0.92 + ty * 0.95) * 0.026 * Math.max(0, ty + 1.8);
-
-      if (formEase < 0.999) {
-        const ang = swirlAmt * (0.85 + (i % 17) * 0.05);
-        const cs = Math.cos(ang);
-        const sn = Math.sin(ang);
-        const rx = sx0[i] * cs - sz0[i] * sn;
-        const rz = sx0[i] * sn + sz0[i] * cs;
-        tx = lerp(rx, tx, formEase);
-        ty = lerp(sy0[i], ty, formEase);
-        tz = lerp(rz, tz, formEase);
-      }
-
-      vx[i] = (vx[i] + (tx - px[i]) * springK) * damping;
-      vy[i] = (vy[i] + (ty - py[i]) * springK) * damping;
-      vz[i] = (vz[i] + (tz - pz[i]) * springK) * damping;
-
-      px[i] += vx[i];
-      py[i] += vy[i];
-      pz[i] += vz[i];
-
-      const x1 = px[i] * cosY - pz[i] * sinY;
-      const z1 = px[i] * sinY + pz[i] * cosY;
-      const y2 = py[i] * cosX - z1 * sinX;
-      const z2 = py[i] * sinX + z1 * cosX;
-
-      const perspZ = camDist - z2;
-      if (perspZ <= 0.45) continue;
-
-      const scale = fov / perspZ;
-      let sx = centerX + x1 * scale;
-      let sy = centerY - y2 * scale;
-
-      // Onda magnética interactiva
-      if (state.pointerEnergy > 0.04) {
-        const mdx = sx - state.pointerX;
-        const mdy = sy - state.pointerY;
-        const d2 = mdx * mdx + mdy * mdy;
-        const rad = isMobile ? 90 : 122;
-        if (d2 < rad * rad && d2 > 1) {
-          const d = Math.sqrt(d2);
-          const push = (1 - d / rad) * 22 * state.pointerEnergy;
-          sx += (mdx / d) * push;
-          sy += (mdy / d) * push;
-        }
-      }
-
-      projX[i] = sx;
-      projY[i] = sy;
-      projScale[i] = scale;
-      projDepth[i] = z2;
-
-      const bIdx = clamp(Math.floor((z2 - minZ) * invRangeZ), 0, BUCKETS - 1);
-      nextIdx[i] = bucketHead[bIdx];
-      bucketHead[bIdx] = i;
-    }
-
-    // 3) Renderizado aditivo puro (glow neón característico del primer proyecto)
-    ctx.globalCompositeOperation = 'lighter';
-    const cs = atlas.cell;
-    const gLen = atlas.glyphs.length;
-    const pRows = atlas.petalRows;
-    const sRows = atlas.stemRows;
-    const coreRow = pRows + sRows;
-    const orbRow = coreRow + 1;
-    const img = atlas.canvas;
-
-    for (let b = 0; b < BUCKETS; b++) {
-      let i = bucketHead[b];
-      while (i !== -1) {
-        const m = model[i];
-        const depthNorm = clamp((projDepth[i] + 2.0) / 4.0, 0, 1);
-
-        let rowIdx = 0;
-        if (m.kind === 0) {
-          const lit = clamp(m.colorT * (0.72 + depthNorm * 0.42), 0, 1);
-          rowIdx = Math.min(pRows - 1, Math.floor(lit * pRows));
-        } else if (m.kind === 1) {
-          const lit = clamp(m.colorT * (0.72 + depthNorm * 0.38), 0, 1);
-          rowIdx = pRows + Math.min(sRows - 1, Math.floor(lit * sRows));
-        } else {
-          rowIdx = coreRow;
-        }
-
-        const colIdx = m.glyphSeed % gLen;
-        const twinkle = 0.84 + 0.16 * Math.sin(t * 2.8 + m.phase);
-        const alpha = clamp(m.alpha * (0.45 + depthNorm * 0.58) * twinkle * state.glow, 0.06, 0.96);
-        const sz = m.size * (projScale[i] * 0.046);
-        const half = sz * 0.5;
-
-        ctx.globalAlpha = alpha;
-        ctx.drawImage(img, colIdx * cs, rowIdx * cs, cs, cs, projX[i] - half, projY[i] - half, sz, sz);
-
-        // Micro destello bokeh en bordes luminosos y corazón
-        if ((m.kind === 2 || (m.isHighlight && (i & 3) === 0)) && state.glow > 0.7) {
-          const orbCol = m.kind === 2 ? 2 : m.kind === 1 ? 3 : 1;
-          const haloSz = sz * 1.48;
-          ctx.globalAlpha = alpha * 0.34;
-          ctx.drawImage(img, orbCol * cs, orbRow * cs, cs, cs, projX[i] - haloSz * 0.5, projY[i] - haloSz * 0.5, haloSz, haloSz);
-        }
-
-        i = nextIdx[i];
-      }
-    }
-
-    // 4) Luciérnagas luminosas y estelas del puntero
-    if (state.firefliesOn) {
-      for (let i = 0; i < fireflies.length; i++) {
-        const f = fireflies[i];
-        const ang = f.angle + t * f.speed;
-        const fx = Math.cos(ang) * f.radius;
-        const fy = f.y + Math.sin(t * f.driftY + f.phase) * 0.36 + modelOffsetY;
-        const fz = Math.sin(ang) * f.radius;
-
-        const x1 = fx * cosY - fz * sinY;
-        const z1 = fx * sinY + fz * cosY;
-        const y2 = fy * cosX - z1 * sinX;
-        const z2 = fy * sinX + z1 * cosX;
-
-        const perspZ = camDist - z2;
-        if (perspZ <= 0.6) continue;
-        const sc = fov / perspZ;
-        const sx = centerX + x1 * sc;
-        const sy = centerY - y2 * sc;
-        const pulse = 0.32 + 0.68 * (0.5 + 0.5 * Math.sin(t * 2.4 + f.phase));
-        const sz = (15 + f.size * 15) * (sc / 360);
-
-        ctx.globalAlpha = pulse * 0.82 * state.glow;
-        ctx.drawImage(img, 4 * cs, orbRow * cs, cs, cs, sx - sz * 0.5, sy - sz * 0.5, sz, sz);
-      }
-
-      // Estela de destellos del cursor/dedo
-      for (let i = trail.length - 1; i >= 0; i--) {
-        const sp = trail[i];
-        sp.x += sp.vx;
-        sp.y += sp.vy;
-        sp.life -= dt * 1.65;
-        if (sp.life <= 0) {
-          trail.splice(i, 1);
-          continue;
-        }
-        const sz = sp.size * sp.life;
-        ctx.globalAlpha = sp.life * 0.72 * state.glow;
-        ctx.drawImage(img, 5 * cs, orbRow * cs, cs, cs, sp.x - sz * 0.5, sp.y - sz * 0.5, sz, sz);
-      }
-    }
-
-    // 5) Actualización de los 6 Medallones de Recuerdos en órbita 3D alrededor de la rosa
-    if (state.orbitMemories) {
-      const orbitR = isMobile ? 1.88 : 2.38;
-      const orbitSpeed = 0.14;
-
-      for (let i = 0; i < orbNodes.length; i++) {
-        const node = orbNodes[i];
-        const ang = node.angleOffset + t * orbitSpeed + state.rotY * 0.35;
-        const ox = Math.cos(ang) * orbitR;
-        const oz = Math.sin(ang) * orbitR;
-        const oy = node.yOffset + Math.sin(t * 0.95 + i * 1.2) * 0.16 + modelOffsetY * 0.35;
-
-        const y2 = oy * cosX - oz * sinX;
-        const z2 = oy * sinX + oz * cosX;
-
-        const perspZ = camDist - z2;
-        const sc = fov / Math.max(1.2, perspZ);
-        const screenX = clamp(centerX + ox * sc, 36, viewW - 36);
-        const screenY = clamp(centerY - y2 * sc, 92, viewH - 68);
-
-        // Escala y opacidad por profundidad (suaves cuando pasan por atrás)
-        const depthT = clamp((z2 + orbitR) / (orbitR * 2), 0, 1);
-        const orbScale = lerp(0.66, 1.08, depthT);
-        const orbAlpha = lerp(0.42, 0.96, depthT);
-
-        node.el.style.transform = `translate3d(${screenX.toFixed(1)}px, ${screenY.toFixed(1)}px, 0) scale(${orbScale.toFixed(3)})`;
-        node.el.style.opacity = orbAlpha.toFixed(3);
-        node.el.style.zIndex = String(10 + Math.round(depthT * 30));
-      }
+    fpsSeconds += dt;
+    fpsFrames += 1;
+    if (fpsSeconds >= 0.5) {
+      fpsCounter.textContent = Math.round(fpsFrames / fpsSeconds);
+      fpsSeconds = fpsFrames = 0;
     }
   }
 
+  window.addEventListener('resize', resize);
+  resize();
+  setPanelOpen(false);
+  updateActiveButtons(paletteButtons, paletteButtons[0]);
+  updateActiveButtons(symbolButtons, symbolButtons[0]);
+  rebuildAtlas();
+  if (document.fonts) {
+    const codeFont = document.fonts.load('600 21px "JetBrains Mono"');
+    codeFont.then((faces) => { if (faces.length) rebuildAtlas(); }).catch(() => {});
+  }
+  buildParticles(4500, !motionPreference.matches);
+  syncCarousel();
+
+  if (window.innerWidth >= 1180 && !motionPreference.matches) {
+    window.setTimeout(() => {
+      if (!state.cinemaMode && !galleryOpen && document.activeElement === document.body) setPanelOpen(true);
+    }, 1400);
+  }
   requestAnimationFrame(animate);
 })();
