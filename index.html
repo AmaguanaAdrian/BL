@@ -2,21 +2,18 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#04020a" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#040308" />
   <meta name="description" content="Mi negrita — Incluso sin hablar, pienso en ti." />
   <title>Mi negrita — Incluso sin hablar, pienso en ti</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <!-- Lienzo 3D principal -->
   <canvas id="scene" aria-label="Rosa generativa luminosa en 3D"></canvas>
-
-  <!-- Capa 3D interactiva para los 6 medallones de recuerdos en órbita -->
-  <div id="orbitLayer" class="orbit-layer" aria-label="Recuerdos en órbita"></div>
 
   <!-- Encabezado personalizado (esquina superior izquierda) -->
   <header class="hero-header ui-chrome" id="heroHeader">
@@ -29,7 +26,14 @@
   </header>
 
   <!-- Dedicatoria flotante inferior sutil -->
-  <div class="dedication-ribbon" id="dedicationRibbon" aria-live="polite"></div>
+  <div class="dedication-ribbon" id="dedicationRibbon" hidden aria-live="polite"></div>
+
+  <div class="memory-carousel" id="memoryCarousel">
+    <button class="memory-preview" id="memoryPreview" type="button">
+      <img id="memoryImage" src="fotos/recuerdo-1.jpg" alt="" width="82" height="58" />
+      <span class="memory-caption" id="memoryCaption">«Un instante contigo basta para iluminar toda mi noche.»</span>
+    </button>
+  </div>
 
   <!-- Barra flotante superior derecha -->
   <div class="top-actions ui-chrome" id="topActions">
@@ -54,6 +58,7 @@
         <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
         <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
       </svg>
+      <span class="btn-label">Audio</span>
     </button>
 
     <button class="pill-action" id="btnCinema" type="button" title="Modo cine (H)" aria-label="Activar modo cine">
@@ -61,6 +66,7 @@
         <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path>
         <circle cx="12" cy="12" r="3"></circle>
       </svg>
+      <span class="btn-label">Modo Cine</span>
     </button>
 
     <button class="pill-action studio-trigger" id="btnTogglePanel" type="button" title="Abrir controles" aria-label="Mostrar u ocultar estudio" aria-expanded="false">
@@ -75,7 +81,7 @@
         <line x1="9" y1="8" x2="15" y2="8"></line>
         <line x1="17" y1="16" x2="23" y2="16"></line>
       </svg>
-      <span class="btn-label">Estudio</span>
+      <span class="btn-label">Controles</span>
     </button>
   </div>
 
@@ -87,34 +93,47 @@
   <!-- Panel de Estudio translúcido (sin botón de copiar enlace) -->
   <aside class="studio-panel ui-chrome collapsed" id="studioPanel" aria-label="Panel de personalización">
     <div class="panel-header">
-      <span class="panel-title">Estudio Luminoso</span>
+      <div>
+        <h2 class="panel-title">Estudio Generativo</h2>
+        <p class="panel-subtitle">Filotaxis áurea · 137.5°</p>
+      </div>
+      <div class="render-metrics" aria-label="Rendimiento de la animación">
+        <span id="fpsCounter">—</span> FPS · <span id="particleBadge">4.500</span>
+      </div>
       <button class="close-btn" id="btnClosePanel" type="button" aria-label="Cerrar panel">&times;</button>
     </div>
 
     <div class="panel-body">
+      <div class="action-grid">
+        <button type="button" class="action-btn accent" id="btnRebloom">✦ Dispersar y renacer</button>
+        <button type="button" class="action-btn" id="btnPause" aria-pressed="false">Pausar</button>
+        <button type="button" class="action-btn" id="btnSavePng">Capturar PNG</button>
+        <button type="button" class="action-btn" id="btnPanelAudio" aria-pressed="false">Audio apagado</button>
+      </div>
+
       <!-- Paletas luminosas -->
       <div class="control-group">
         <label class="control-label">Paleta Cromática</label>
         <div class="palette-grid" id="paletteGrid">
           <button type="button" class="palette-chip active" data-palette="neonRose" title="Rosa Neón">
-            <span class="swatch" style="--c1:#ff1e7a; --c2:#ff94c8;"></span>
-            <span>Neón</span>
+            <span class="swatch" style="--c1:#e11d48; --c2:#ffd1e6;"></span>
+            <span>Carmesí</span>
           </button>
-          <button type="button" class="palette-chip" data-palette="violet" title="Nebulosa Violeta">
-            <span class="swatch" style="--c1:#a855f7; --c2:#f0abfc;"></span>
-            <span>Violeta</span>
+          <button type="button" class="palette-chip" data-palette="violet" title="Cyberpunk">
+            <span class="swatch" style="--c1:#ec4899; --c2:#22d3ee;"></span>
+            <span>Cyberpunk</span>
           </button>
           <button type="button" class="palette-chip" data-palette="golden" title="Luz Dorada">
             <span class="swatch" style="--c1:#f59e0b; --c2:#fef08a;"></span>
-            <span>Dorado</span>
+            <span>Oro</span>
           </button>
           <button type="button" class="palette-chip" data-palette="sapphire" title="Zafiro Estelar">
             <span class="swatch" style="--c1:#2563eb; --c2:#67e8f9;"></span>
-            <span>Zafiro</span>
+            <span>Hielo</span>
           </button>
-          <button type="button" class="palette-chip" data-palette="sakura" title="Alba Sakura">
-            <span class="swatch" style="--c1:#fb7185; --c2:#ffe4e6;"></span>
-            <span>Sakura</span>
+          <button type="button" class="palette-chip" data-palette="aurora" title="Aurora Iridescente">
+            <span class="swatch" style="--c1:#10b981; --c2:#d946ef;"></span>
+            <span>Aurora</span>
           </button>
         </div>
       </div>
@@ -124,20 +143,21 @@
         <label class="control-label">Caracteres y Símbolos</label>
         <div class="pill-row">
           <button type="button" class="pill-btn active" data-charset="code">Código</button>
-          <button type="button" class="pill-btn" data-charset="celestial">Estelar</button>
-          <button type="button" class="pill-btn" data-charset="binary">Binario</button>
-          <button type="button" class="pill-btn" data-charset="dedication">Tu Frase</button>
+          <button type="button" class="pill-btn" data-charset="math">Matemáticas</button>
+          <button type="button" class="pill-btn" data-charset="poetic">Poético</button>
+          <button type="button" class="pill-btn" data-charset="spark">Puro destello</button>
         </div>
       </div>
 
       <!-- Dedicatoria tejida en los pétalos -->
       <div class="control-group">
         <label class="control-label" for="dedicationInput">Dedicatoria tejida en los pétalos</label>
+        <button class="text-action" type="button" id="clearDedication">Limpiar</button>
         <input
           id="dedicationInput"
           class="text-input"
           type="text"
-          maxlength="44"
+          maxlength="64"
           value="Mi negrita"
           placeholder="Escribe tu mensaje..."
           autocomplete="off"
@@ -148,31 +168,47 @@
       <div class="control-group">
         <div class="slider-header">
           <label class="control-label" for="bloomSlider">Apertura de la rosa</label>
-          <span class="slider-value" id="bloomValue">100%</span>
+          <span class="slider-value" id="bloomValue">88%</span>
         </div>
-        <input id="bloomSlider" class="range-slider" type="range" min="0.30" max="1.25" step="0.01" value="1.00" />
+        <input id="bloomSlider" class="range-slider" type="range" min="0.18" max="1.35" step="0.01" value="0.88" />
+      </div>
+
+      <div class="control-group">
+        <div class="slider-header">
+          <label class="control-label" for="speedSlider">Velocidad de rotación</label>
+          <span class="slider-value" id="speedValue">0.45×</span>
+        </div>
+        <input id="speedSlider" class="range-slider" type="range" min="0" max="2.4" step="0.05" value="0.45" />
       </div>
 
       <!-- Luminosidad -->
       <div class="control-group">
         <div class="slider-header">
           <label class="control-label" for="glowSlider">Intensidad de luz</label>
-          <span class="slider-value" id="glowValue">100%</span>
+          <span class="slider-value" id="glowValue">1.15</span>
         </div>
-        <input id="glowSlider" class="range-slider" type="range" min="0.65" max="1.45" step="0.05" value="1.00" />
+        <input id="glowSlider" class="range-slider" type="range" min="0.55" max="2" step="0.05" value="1.15" />
+      </div>
+
+      <div class="control-group">
+        <div class="slider-header">
+          <label class="control-label" for="densitySlider">Densidad de partículas</label>
+          <span class="slider-value" id="densityValue">4.500</span>
+        </div>
+        <input id="densitySlider" class="range-slider" type="range" min="2000" max="6000" step="250" value="4500" />
       </div>
 
       <!-- Interruptores -->
       <div class="toggle-list">
         <label class="toggle-item">
-          <input type="checkbox" id="chkAutoRotate" checked />
+          <input type="checkbox" id="chkCaption" checked />
           <span class="toggle-track"></span>
-          <span>Rotación suave</span>
+          <span>Mostrar frase poética</span>
         </label>
         <label class="toggle-item">
-          <input type="checkbox" id="chkOrbitMemories" checked />
+          <input type="checkbox" id="chkCarousel" checked />
           <span class="toggle-track"></span>
-          <span>Recuerdos en órbita</span>
+          <span>Mostrar carrusel de recuerdos</span>
         </label>
         <label class="toggle-item">
           <input type="checkbox" id="chkFireflies" checked />
@@ -181,11 +217,6 @@
         </label>
       </div>
 
-      <!-- Acciones (solo Renacer y Guardar PNG) -->
-      <div class="action-grid">
-        <button type="button" class="action-btn accent" id="btnRebloom">✦ Renacer</button>
-        <button type="button" class="action-btn" id="btnSavePng">↓ Guardar PNG</button>
-      </div>
     </div>
   </aside>
 
@@ -219,14 +250,14 @@
 
       <div class="gallery-footer">
         <p class="gallery-caption" id="galleryCaption"></p>
-        <div class="thumb-strip" id="thumbStrip" role="tablist" aria-label="Miniaturas de recuerdos"></div>
+        <div class="thumb-strip" id="thumbStrip" role="group" aria-label="Miniaturas de recuerdos"></div>
       </div>
     </div>
   </div>
 
   <!-- Pista discreta de interacción -->
   <footer class="gesture-hint ui-chrome" id="gestureHint">
-    <span>Arrastra para rotar · Toca un recuerdo en órbita · Doble toque para renacer</span>
+    <span>Arrastra para rotar · Rueda o pellizca para acercar · Doble toque para renacer · H Modo Cine</span>
   </footer>
 
   <!-- Toast de confirmación -->
